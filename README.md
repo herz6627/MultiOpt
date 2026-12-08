@@ -1,3 +1,8 @@
+<!-- badges: start -->
+[![R-CMD-check](https://github.com/herz6627/MultiOpt/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/herz6627/MultiOpt/actions/workflows/R-CMD-check.yaml)
+<!-- badges: end -->
+
+
 ## Overview
 
 `MultiOpt` is an R package for running simulated annealing to select individuals 
