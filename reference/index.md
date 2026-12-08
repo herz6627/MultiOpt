@@ -68,6 +68,8 @@
   Distributions
 - [`wasserstein_measure()`](https://herz6627.github.io/MultiOpt/reference/wasserstein_measure.md)
   : Calculate the Wasserstein Distance for use in simulated annealing
+- [`weighted_mean_deviation_from_target()`](https://herz6627.github.io/MultiOpt/reference/weighted_mean_deviation_from_target.md)
+  : Compute Weighted Mean Deviation from a Target
 - [`weighted_mean_of_absolute_difference()`](https://herz6627.github.io/MultiOpt/reference/weighted_mean_of_absolute_difference.md)
   : Compute weighted mean absolute deviation from a target value
 - [`weighted_mean_of_pairwise_matrix()`](https://herz6627.github.io/MultiOpt/reference/weighted_mean_of_pairwise_matrix.md)

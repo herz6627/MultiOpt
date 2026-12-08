@@ -264,8 +264,8 @@ sa_args = list(
 )
 
 multi_out = rand_multiopt(n_runs = 5, multiopt_args = sa_args, parallel = F)
-#> Starting simulation at 2026-10-28 14:47:56.615324
-#> Work completed in 0.63 minutes
+#> Starting simulation at 2026-12-08 20:33:37.231194
+#> Work completed in 0.35 minutes
 
 str(multi_out)
 #> List of 3
@@ -280,9 +280,6 @@ str(multi_out)
 #>   .. .. ..$ : NULL
 #>   .. .. ..$ : chr [1:3] "x" "y" "z"
 #>   ..$ archive_weights: num [1:4, 1:100] 0 0 1 1 0 1 1 0 1 1 ...
-#>   .. ..- attr(*, "dimnames")=List of 2
-#>   .. .. ..$ : chr [1:4] "" "" "" ""
-#>   .. .. ..$ : NULL
 ```
 
 To run in parallel you simply need to set up the session and specify
@@ -294,8 +291,8 @@ library(future)
 
 future::plan(multisession, workers = 4) # multisession indicates this is run on current machine
 multi_out = rand_multiopt(n_runs = 5, multiopt_args = sa_args, parallel = T)
-#> Starting simulation at 2026-10-28 14:48:35.403253
-#> Work completed in 0.48 minutes
+#> Starting simulation at 2026-12-08 20:33:58.646712
+#> Work completed in 0.25 minutes
 
 str(multi_out)
 #> List of 3
@@ -310,9 +307,6 @@ str(multi_out)
 #>   .. .. ..$ : NULL
 #>   .. .. ..$ : chr [1:3] "x" "y" "z"
 #>   ..$ archive_weights: num [1:2, 1:100] 1 1 0 0 0 0 0 0 0 0 ...
-#>   .. ..- attr(*, "dimnames")=List of 2
-#>   .. .. ..$ : chr [1:2] "" ""
-#>   .. .. ..$ : NULL
 ```
 
 And let’s look at the results for the first two objectives (traits):
@@ -432,8 +426,8 @@ sa_args = list(
 )
 
 multi_out = rand_multiopt(n_runs = 10, multiopt_args = sa_args)
-#> Starting simulation at 2026-10-28 14:49:06.402959
-#> Work completed in 0.16 minutes
+#> Starting simulation at 2026-12-08 20:34:14.840614
+#> Work completed in 0.09 minutes
 
 # run multiple rounds of SA
 multi_out_unscaled = unscale_rand_multiopt(trait_list, multi_out)
