@@ -88,7 +88,7 @@ wasserstein <- function(observations_a,
                         weights_b = NULL) {
 
 
-  # ---- Input checks ----
+  # input checks --------------------------------------------------
 
   stopifnot(
     is.numeric(observations_a),
@@ -99,8 +99,39 @@ wasserstein <- function(observations_a,
     p >= 1
   )
 
+  # Validate weights
 
-  # ---- Remove missing observations ----
+  if (!is.null(weights_a)) {
+
+    if (!is.numeric(weights_a) ||
+        length(weights_a) != length(observations_a) ||
+        anyNA(weights_a) ||
+        any(!is.finite(weights_a)) ||
+        any(weights_a < 0) ||
+        sum(weights_a) <= 0) {
+
+      stop("`weights_a` must contain finite, non-negative numeric values matching observations_a, with a positive sum.")
+
+    }
+
+  }
+
+  if (!is.null(weights_b)) {
+
+    if (!is.numeric(weights_b) ||
+        length(weights_b) != length(observations_b) ||
+        anyNA(weights_b) ||
+        any(!is.finite(weights_b)) ||
+        any(weights_b < 0) ||
+        sum(weights_b) <= 0) {
+
+      stop("`weights_b` must contain finite, non-negative numeric values matching observations_b, with a positive sum.")
+
+    }
+
+  }
+
+  # remove missing observations ----
 
   if (anyNA(observations_a)) {
 
@@ -126,7 +157,7 @@ wasserstein <- function(observations_a,
   }
 
 
-  # ---- Fast calculation for equal-sized unweighted samples ----
+  # fast calculation for equal-sized unweighted samples ----
   #
   # When both distributions contain the same number of observations and
   # observations have equal weight:
@@ -204,7 +235,7 @@ wasserstein <- function(observations_a,
   n_b <- length(observations_b)
 
 
-  # ---- Sort observations and weights ----
+  # sort observations and weights ----
 
   order_a <- order(observations_a)
   order_b <- order(observations_b)
@@ -215,8 +246,13 @@ wasserstein <- function(observations_a,
   observations_b <- observations_b[order_b]
   weights_b <- weights_b[order_b]
 
+  # if each distribution contains one observation, the distance
+  # is simply the absolute difference between those observations.
+  if (length(observations_a) == 1L && length(observations_b) == 1L) {
+    return(abs(observations_a - observations_b))
+  }
 
-  # ---- Calculate cumulative distribution probabilities ----
+  # calculate cumulative distribution probabilities ----
   #
   # These represent the jump locations of the empirical cumulative
   # distribution functions.
@@ -230,7 +266,7 @@ wasserstein <- function(observations_a,
   )[-n_b]
 
 
-  # ---- Determine quantile overlap ----
+  # determine quantile overlap ----
   #
   # Each observation contributes over an interval of cumulative probability.
   # Determines how long each interval of the empirical CDF lasts.
@@ -248,7 +284,7 @@ wasserstein <- function(observations_a,
   )$counts + 1
 
 
-  # ---- Expand observations over quantile intervals ----
+  # expand observations over quantile intervals ----
   # so that the quantile values match
 
   observations_a_expanded <- rep(
@@ -262,7 +298,7 @@ wasserstein <- function(observations_a,
   )
 
 
-  # ---- Integrate distance between quantile functions ----
+  # integrate distance between quantile functions ----
   #
   # Wp = [ integral_0^1 |Qa(u)-Qb(u)|^p du ]^(1/p)
 

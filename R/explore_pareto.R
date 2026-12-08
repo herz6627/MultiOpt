@@ -26,6 +26,8 @@ explore_pareto <- function(multiopt_archive_output, nd_samples = 100, max_steps 
 
   nruns <- nrow(multiopt_archive_output$archive_summary)
 
+  if(is.null(nruns)) stop("Missing archive.")
+
   if(nruns == 1) {
 
     message("No reason to explore the Pareto Front with only 1 trait. Returning original archive.")
@@ -40,13 +42,22 @@ explore_pareto <- function(multiopt_archive_output, nd_samples = 100, max_steps 
     initial_weights <- multiopt_archive_output$archive_weights[i,] # which individuals to start with
 
     # re-run SA starting from a previous non-dominated solution
-    opt_tmp = multiopt_sa(
-      initial_weights = initial_weights,
-      nd_samples = nd_samples,
-      max_steps = max_steps,
-      nda = TRUE,
-      verbose = F,
-      ...)
+    # opt_tmp = multiopt_sa(
+    #   initial_weights = initial_weights,
+    #   nd_samples = nd_samples,
+    #   max_steps = max_steps,
+    #   nda = TRUE,
+    #   verbose = F,
+    #   ...)
+    args <- list(...)
+
+    args$initial_weights <- initial_weights
+    args$nd_samples <- nd_samples
+    args$max_steps <- max_steps
+    args$nda <- TRUE
+    args$verbose <- FALSE
+
+    opt_tmp <- do.call(multiopt_sa, args)
 
     # now need to merge new archive with old
     current_archive <- combine_archives(current_archive, opt_tmp$archive)

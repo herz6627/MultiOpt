@@ -72,7 +72,27 @@ rand_multiopt <- function(
     verbose = T
 ){
 
-  if(!n_runs%%1 == 0 | n_runs < 0) stop("`n_runs` must be positive and an integer.")
+  # if(!n_runs%%1 == 0 | n_runs < 0) stop("`n_runs` must be positive and an integer.")
+
+  if (
+    # n_runs is a single value
+    length(n_runs) != 1 ||
+
+    # numeric (not character, logical, etc.)
+    !is.numeric(n_runs) ||
+
+    # finite (not NA, NaN, Inf, or -Inf)
+    !is.finite(n_runs) ||
+
+    # greater than zero
+    n_runs <= 0 ||
+
+    # whole number (no fractional runs)
+    n_runs %% 1 != 0
+
+  ) {
+    stop("`n_runs` must be positive and an integer.")
+  }
 
   # modify multiopt_sa args
   multiopt_args$save_chain = F # to save space

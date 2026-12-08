@@ -68,9 +68,8 @@ clean_archive <- function(
   rownames(S) <- NULL
   rownames(W) <- NULL
 
-
-  if (!is.matrix(S) & !is.matrix(W)) {
-    stop("`archive$archive_summary` and `archive$weights` need to be matrices.")
+  if (!is.matrix(S) || !is.matrix(W)) {
+    stop("`archive$archive_summary` and `archive$archive_weights` need to be matrices.")
   }
 
   # ensure candidate is numeric vector
@@ -80,7 +79,7 @@ clean_archive <- function(
   if (is.null(S) || nrow(S) == 0) {
 
     archive$archive_summary <- matrix(new_vec, nrow = 1)
-    archive$archive_weights <- matrix(wts, nrow = 1)
+    archive$archive_weights <- matrix(unname(wts), nrow = 1)
 
     return(archive)
   }
@@ -95,6 +94,15 @@ clean_archive <- function(
       return(archive)
     }
   }
+
+  # # TEST
+  # print(S)
+  # print(new_vec)
+  #
+  # print(apply(S, 1, function(old) {
+  #   all(old >= new_vec) && any(old > new_vec)
+  # }))
+
 
   # Check if new is dominated
   dominates_new <- apply(S, 1, function(old) {
@@ -116,7 +124,7 @@ clean_archive <- function(
 
   # Append new solution
   archive$archive_summary <- rbind(S_new, unname(new_vec))
-  archive$archive_weights <- rbind(W_new, wts)
+  archive$archive_weights <- rbind(W_new, unname(wts))
 
   return(archive)
 }

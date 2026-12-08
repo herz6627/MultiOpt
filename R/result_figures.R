@@ -855,7 +855,7 @@ plot_pareto <- function(
           )
         ) +
         # coord_cartesian(clip = "off") +
-        theme(aspect.ratio = 1) # Forces the plot canvas to be square which helps make the arrows the same length
+        ggplot2::theme(aspect.ratio = 1) # Forces the plot canvas to be square which helps make the arrows the same length
 
     }
 
@@ -920,7 +920,6 @@ plot_pareto <- function(
     return(p)
 
   })
-
 
 
   # Combine plots and collect the shared legend -----------------------------

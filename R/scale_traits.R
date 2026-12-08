@@ -322,12 +322,13 @@ unscale_singleopt <- function(trait_list, singleopt_output, skip_traits = NULL){
 
   trait_names <- names(trait_list)
 
+  if (is.null(singleopt_output)) stop("Archive is NULL")
+
   # check that all original traits are present in output
   if(!all(trait_names %in% names(singleopt_output$measure_summaries))) {
     stop("Original trait names don't line up with multiopt output.")
   }
 
-  if (is.null(singleopt_output)) stop("Archive is NULL")
 
   # traits to unscale
   if(!is.null(skip_traits)) {

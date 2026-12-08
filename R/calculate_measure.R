@@ -230,13 +230,14 @@ nei_diversity <- function(v,
 #' The original description in OptGenMix was sparse, so I have had to do some extrapolation.
 #'
 #' @export
-shannon_diversity <- function(v, w=NULL, q=1, direction = 1) {
+shannon_diversity <- function(v, w = NULL, q = 1, direction = 1) {
 
   # run checks
   if (!is.matrix(v)) stop("v must be a matrix.")
 
   if(!direction %in% c(-1, 1)) stop("`direction` must be -1 or 1")
 
+  if (length(q) != 1 || !q %in% c(0, 1, 2)) stop("`q` must be 0, 1, or 2.")
 
   # calculate allele frequencies
 
@@ -709,7 +710,7 @@ trait_coverage <- function(v, w, n_bins = 10) {
     stop("`w` must contain non-negative integer selection counts.")
   }
 
-  if(n_bins > length(v)) warning("n_bins > length(v), check that this makes sense.")
+  # if(n_bins > length(v)) warning("n_bins > length(v), check that this makes sense.")
 
   if(n_bins > sum(w)) warning("n_bins > sum(w), check that this makes sense,
                               as output will be artifically low due to forced blank bins.")

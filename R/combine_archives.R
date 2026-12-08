@@ -47,7 +47,7 @@ combine_archives <- function(archive1, archive2) {
         if (iv1 < jv1) {iv1_smaller <- TRUE}
         if (iv2 < jv2) {iv2_smaller <- TRUE}
 
-        if ( iv1_smaller & iv2_smaller ) {
+        if (jv1 >= iv1 && jv2 >= iv2 && (jv1 > iv1 || jv2 > iv2)) { # dominated when another solution is at least as good in both objectives and strictly better in at least one
           i_dom <- c(i_dom, i)
           i_dom <- unique(i_dom)
         }
@@ -59,9 +59,15 @@ combine_archives <- function(archive1, archive2) {
   }
 
   if (length(i_dom) > 0) {
+
     anew$archive_summary  <- anew$archive_summary[-i_dom,]
-    anew$archive_weights <- anew$archive_weights[-i_dom,]
+    # anew$archive_weights <- anew$archive_weights[-i_dom,]
+    anew$archive_weights <- anew$archive_weights[-i_dom, , drop = FALSE]
+
   }
+
+  rownames(anew$archive_summary) <- NULL
+  rownames(anew$archive_weights) <- NULL
 
   return(anew)
 

@@ -143,21 +143,21 @@ multiopt_sa <- function(
 
   if(p_depends_delta) check_similar_scale(trait_list)
 
-  if (is.null(n_t) && is.null(initial_weights)) stop("Either 'n_t' or 'initial_weights' must be provided.")
+  if(is.null(n_t) && is.null(initial_weights)) stop("Either 'n_t' or 'initial_weights' must be provided.")
 
   if(is.null(n_t) & !is.null(initial_weights)) n_t = sum(initial_weights)
 
-  if ( !is.null(n_t) & !is.null(initial_weights)) {
+  if( !is.null(n_t) & !is.null(initial_weights)) {
 
     if (n_t != sum(initial_weights)) stop( "Conflict in number of target individuals and initial weights provided \n" )
 
   }
 
-  if (!(length(trait_list) == length(measure_list) &&
-        length(measure_list) == length(measure_args_list))) stop("`trait_list`, `measure_list`, and `measure_args_list`, do not have same lengths.")
+  if(!(length(trait_list) == length(measure_list) &&
+       length(measure_list) == length(measure_args_list))) stop("`trait_list`, `measure_list`, and `measure_args_list`, do not have same lengths.")
 
-  if (!setequal(trait_names, names(measure_list)) ||
-      !setequal(trait_names, names(measure_args_list))) {
+  if(!setequal(trait_names, names(measure_list)) ||
+     !setequal(trait_names, names(measure_args_list))) {
 
     stop(
       "`trait_list`, `measure_list`, and `measure_args_list` ",
@@ -165,6 +165,8 @@ multiopt_sa <- function(
     )
 
   }
+
+  if(nd_samples <2) warning("With nd_samples <2, annealing run will likely be cut short.")
 
 
   # Set up ------------------------------------------------------------------
@@ -229,7 +231,10 @@ multiopt_sa <- function(
   while ( s <= max_steps ) {
 
     # get current temperature
-    temp <- temp_scheduler(s, max_steps, max_t, nda)
+    temp <- temp_scheduler(s = s,
+                           max_steps = max_steps,
+                           max_t = max_t,
+                           nda = nda)
 
     # make new mixture
     weights_mod <- modify_weights(wts, w_min = weights_min, w_max = weights_max, n_t = n_t)
@@ -273,9 +278,9 @@ multiopt_sa <- function(
     # store chain information
     if (save_chain) {
 
-    chain$weight[s,] <- wts
-    chain$values[s,] <- unlist(measure_out, use.names = FALSE)
-    chain$accept[s] <- acceptance
+      chain$weight[s,] <- wts
+      chain$values[s,] <- unlist(measure_out, use.names = FALSE)
+      chain$accept[s] <- acceptance
 
     }
 
