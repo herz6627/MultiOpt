@@ -96,8 +96,8 @@ nd_samples = 500
 )
 
 test = rand_multiopt(n_runs = 5, multiopt_args = sa_args, parallel = T)
-#> Starting simulation at 2026-12-08 20:48:23.739912 
-#> Work completed in 0.53 minutes
+#> Starting simulation at 2026-12-08 20:57:58.44438 
+#> Work completed in 0.33 minutes
 str(test)
 #> List of 3
 #>  $ measure_summaries: num [1:5, 1:2] 0.755 0.794 0.764 0.744 0.594 ...
