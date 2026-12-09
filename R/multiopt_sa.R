@@ -61,12 +61,12 @@
 #' x = rnorm(n = n, mean = 120, sd = 2)
 #' y = x * 4 + rnorm(n = n, mean = 0, sd = 5)
 #'
-#' dat_strong_p = data.frame(x = x, y = y)
+#' dat = data.frame(x = x, y = y)
 #'
 #' # format trait data
 #' trait_list = list(
-#'x = as.matrix(dat_weak_p$x),
-#'y = as.matrix(dat_weak_p$y)
+#'x = as.matrix(dat$x),
+#'y = as.matrix(dat$y)
 #')
 #'
 #'# here is where we specify how we want to measure the traits.
@@ -84,7 +84,7 @@
 #')
 #'
 #'
-#'multiopt_sa(
+#'out <- multiopt_sa(
 #'  trait_list = trait_list,
 #'  measure_list = measure_list,
 #'  measure_args_list = args_list,

@@ -16,8 +16,9 @@ If NULL, all individuals are weighted equally.}
 If NULL, loci are weighted equally.}
 
 \item{rec}{Logical. If TRUE, heterozygotes (1) are treated as 0,
-enforcing a recessive model where only homozygotes for the allele contribute.
-@param direction numeric scalar. Multiplier applied to the final metric value
+enforcing a recessive model where only homozygotes for the allele contribute.}
+
+\item{direction}{numeric scalar. Multiplier applied to the final metric value
 to control orientation. Use 1 for default direction, -1 to invert the sign.}
 }
 \value{

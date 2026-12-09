@@ -26,6 +26,8 @@ accept_reject(
 \item{c}{Penalty multipliers. Single value of vector of same length as \code{summary}.}
 
 \item{c_all}{Multiplier when all objectives worsen.}
+
+\item{verbose}{If TRUE, will warn about temperature adjustments.}
 }
 \value{
 Logical scalar indicating whether proposal is accepted.

@@ -23,6 +23,8 @@ Should probably be set higher than what you initially set for \code{multiopt_sa}
 Since we are simply exploring the Pareto Front, not aiming for an optimum solution,
 this value does not need to be as large as when used for the full simulated annealing run.}
 
+\item{verbose}{If TRUE, prints status updates while running.}
+
 \item{...}{The same arguments used to initially run \code{multiopt_sa}. If you supply \code{initial_weights} it will be overwritten.}
 }
 \value{

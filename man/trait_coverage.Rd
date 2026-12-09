@@ -40,5 +40,5 @@ distribution of trait data. For this type of measurement,
 v <- as.matrix(c(1, 2, 3))
 w <- c(0, 1, 2)
 
-trait_coverage(v, w, n_bins = 10)
+trait_coverage(v, w, n_bins = 3)
 }

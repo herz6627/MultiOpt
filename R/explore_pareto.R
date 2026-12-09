@@ -13,6 +13,7 @@
 #' @param max_steps Maximum number of simulated annealing iterations.
 #' Since we are simply exploring the Pareto Front, not aiming for an optimum solution,
 #' this value does not need to be as large as when used for the full simulated annealing run.
+#' @param verbose If TRUE, prints status updates while running.
 #' @param ... The same arguments used to initially run `multiopt_sa`. If you supply `initial_weights` it will be overwritten.
 #'
 #' @returns Returns a list matching the formatting of `multiopt_archive_output`, but with hopefully more observations of the front.

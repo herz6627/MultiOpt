@@ -214,7 +214,7 @@ nei_diversity <- function(v,
 #'     \item{1}{Shannon diversity (Hill number q = 1)}
 #'     \item{2}{Simpson diversity (Hill number q = 2)}
 #'   }
-#'  @param direction numeric scalar. Multiplier applied to the final metric value
+#' @param direction numeric scalar. Multiplier applied to the final metric value
 #'   to control orientation. Use 1 for default direction, -1 to invert the sign.
 #'
 #' @details
@@ -331,7 +331,7 @@ shannon_diversity <- function(v, w = NULL, q = 1, direction = 1) {
 #'   If NULL, loci are weighted equally.
 #' @param rec Logical. If TRUE, heterozygotes (1) are treated as 0,
 #'   enforcing a recessive model where only homozygotes for the allele contribute.
-#'  @param direction numeric scalar. Multiplier applied to the final metric value
+#' @param direction numeric scalar. Multiplier applied to the final metric value
 #'   to control orientation. Use 1 for default direction, -1 to invert the sign.
 #'
 #' @details
@@ -698,7 +698,7 @@ wasserstein_measure <- function(v, w, ...) {
 #' v <- as.matrix(c(1, 2, 3))
 #' w <- c(0, 1, 2)
 #'
-#' trait_coverage(v, w, n_bins = 10)
+#' trait_coverage(v, w, n_bins = 3)
 trait_coverage <- function(v, w, n_bins = 10) {
 
   # run checks

@@ -66,12 +66,15 @@ measure_list = measure_list,
 measure_args_list = args_list,
 n_t = 10,
 weights_max = 1,
-max_steps = 50000,
+max_steps = 500, # should add more when doing a full run
 nda = T,
 nd_samples = 500
 )
 
-test = rand_multiopt(n_runs = 5, multiopt_args = sa_args, parallel = T)
+\donttest{
+test = rand_multiopt(n_runs = 3, multiopt_args = sa_args, parallel = T)
 str(test)
+}
+
 
 }

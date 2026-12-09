@@ -50,7 +50,7 @@
 #' candidate_summary <- list(x = 2, y = 2)
 #' candidate_weights <- c(0.5, 0.6)
 #'
-#' archive <- reconcile_sample_nondominated_archive(
+#' out <- clean_archive(
 #'   summary = candidate_summary,
 #'   wts = candidate_weights,
 #'   archive = archive

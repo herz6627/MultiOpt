@@ -77,10 +77,11 @@ measure_list = measure_list,
 measure_args_list = args_list,
 n_t = 10, # select 10 individuals
 weights_max = 1, # individuals can only be selected once
-nda = T
+nda = TRUE
 )
 
-test = rand_multiopt(n_runs = 5, multiopt_args = sa_args)
+\donttest{
+test = rand_multiopt(n_runs = 3, multiopt_args = sa_args)
 
 # plot the pareto front
 plot_pareto(archive_list = test$archive)
@@ -93,9 +94,9 @@ single_out <-
    trait_list = trait_list_scaled,
    measure_list = measure_list,
    measure_args_list = args_list,
-   n_t = n_t,
-   n_runs = 10,
-   verbose = F
+   n_t = 10,
+   n_runs = 3,
+   verbose = FALSE
  )
 
  plot_pareto(archive_list = test$archive,
@@ -103,14 +104,16 @@ single_out <-
   single_list = single_out
  )
 
-# and you can additionally add some arrows which helps viewer's remember what
-direction we are trying to optimize.
+# and you can additionally add some arrows which helps viewers remember what
+# direction we are trying to optimize.
 
  plot_pareto(archive_list = test$archive,
   multi_list = test,
   single_list = single_out,
   measure_type = list(x = "maximize", y = "maximize")
  )
+}
+
 
 
 }

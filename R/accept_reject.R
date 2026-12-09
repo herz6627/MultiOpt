@@ -6,6 +6,7 @@
 #' @param p_depends_delta   If TRUE, acceptance depends on magnitude of worsening.
 #' @param c                 Penalty multipliers. Single value of vector of same length as `summary`.
 #' @param c_all             Multiplier when all objectives worsen.
+#' @param verbose           If TRUE, will warn about temperature adjustments.
 #'
 #' @return Logical scalar indicating whether proposal is accepted.
 #' @export
