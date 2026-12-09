@@ -103,7 +103,7 @@ accept_reject <- function(
 
   p_accept_worse <- exp(-numerator / t)
 
-  out <- runif(1) < p_accept_worse # stochastic acceptance. Standard to Metropolis algorithm method.
+  out <- stats::runif(1) < p_accept_worse # stochastic acceptance. Standard to Metropolis algorithm method.
 
   if (is.null(out) || is.na(out)) stop("Acceptance value is NA or NULL.")
 

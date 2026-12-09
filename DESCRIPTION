@@ -9,16 +9,18 @@ Description: This package is modeled after the R package OptGenMix, with
     some tweaks and a focus on allowing for >2 objectives.
 License: MIT + file LICENSE
 Imports: 
-    future,
     future.apply,
-    plotly
+    rlang
 Suggests: 
     dplyr,
     ggplot2,
     knitr,
     patchwork (>= 1.3.0),
     rmarkdown,
-    testthat (>= 3.0.0)
+    testthat (>= 3.0.0),
+    plotly,
+    future,
+    tidyr
 VignetteBuilder: 
     knitr
 Encoding: UTF-8

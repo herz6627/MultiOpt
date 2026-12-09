@@ -15,9 +15,8 @@
 #' temporal dynamics in optimization or sampling chains.
 #'
 #'
-#' @import ggplot2
-#' @import dplyr
-#' @import patchwork
+#' @importFrom rlang .data
+#'
 #' @export
 plot_chain = function(
     chain_list
@@ -39,7 +38,7 @@ plot_chain = function(
 
   if (!requireNamespace("tidyr", quietly = TRUE)) {
     stop(
-      "Package 'ggplot2' is required for this function.",
+      "Package 'tidyr' is required for this function.",
       call. = FALSE
     )
   }
@@ -48,10 +47,13 @@ plot_chain = function(
 
   chain_dat |>
     dplyr::mutate(t = dplyr::row_number()) |>
-    tidyr::pivot_longer(cols = -t, names_to = "trait", values_to = "val") |>
-    ggplot2::ggplot(ggplot2::aes(y = val, x = t)) +
+    tidyr::pivot_longer(cols = -t,
+                        names_to = "trait",
+                        values_to = "val") |>
+    ggplot2::ggplot(ggplot2::aes(y = .data$val,
+                                 x = .data$t)) +
     ggplot2::geom_line() +
-    ggplot2::facet_wrap(~trait, scales = "free_y") +
+    ggplot2::facet_wrap(~ .data$trait, scales = "free_y") +
     ggplot2::labs(
       x = "Step",
       y =  "Trait value",
@@ -104,6 +106,8 @@ plot_chain = function(
 #' @import ggplot2
 #' @import dplyr
 #' @import patchwork
+#' @importFrom rlang .data
+#'
 #' @export
 plot_selection <- function(
     individs_selected,
@@ -158,9 +162,9 @@ plot_selection <- function(
     p_out <- trait_dat |>
       as.data.frame() |>
       dplyr::mutate(id = dplyr::row_number()) |>
-      ggplot2::ggplot(ggplot2::aes(x = reorder(id, -trait),
-                                   y = trait,
-                                   fill = n_selected)) +
+      ggplot2::ggplot(ggplot2::aes(x = stats::reorder(.data$id, -.data$trait),
+                                   y = .data$trait,
+                                   fill = .data$n_selected)) +
       ggplot2::geom_bar(stat = "identity") +
       ggplot2::theme_classic() +
       ggplot2::scale_fill_gradientn(
@@ -199,7 +203,7 @@ plot_selection <- function(
 
 
     # All pairwise combinations
-    trait_pairs <- combn(trait_names, 2, simplify = FALSE)
+    trait_pairs <- utils::combn(trait_names, 2, simplify = FALSE)
 
     plot_list <- lapply(trait_pairs, function(vars){
 
@@ -208,7 +212,7 @@ plot_selection <- function(
           ggplot2::aes(
             x = .data[[vars[1]]],
             y = .data[[vars[2]]],
-            fill = n_selected
+            fill = .data$n_selected
           )) +
         ggplot2::geom_point(alpha = 0.5, size = 3, shape = 21, color = "gray30") +
         ggplot2::theme_bw() +
@@ -294,6 +298,8 @@ plot_selection <- function(
 #' @import ggplot2
 #' @import dplyr
 #' @import patchwork
+#' @importFrom rlang .data
+#'
 #' @export
 plot_selection_single <- function(
     individs_selected,
@@ -351,9 +357,9 @@ plot_selection_single <- function(
         as.data.frame() |>
         dplyr::mutate(id = dplyr::row_number()) |>
         ggplot2::ggplot(ggplot2::aes(
-          x = stats::reorder(id, -trait),
-          y = trait,
-          fill = n_selected
+          x = stats::reorder(.data$id, -.data$trait),
+          y = .data$trait,
+          fill = .data$n_selected
         )) +
         ggplot2::geom_bar(stat = "identity") +
         ggplot2::theme_classic() +
@@ -412,7 +418,7 @@ plot_selection_single <- function(
             ggplot2::aes(
               x = .data[[vars[[1]]]],
               y = .data[[vars[[2]]]],
-              fill = n_selected
+              fill = .data$n_selected
             )) +
           ggplot2::geom_point(alpha = 0.5, size = 3, shape = 21, color = "gray30") +
           ggplot2::theme_bw() +
@@ -556,6 +562,7 @@ plot_selection_single <- function(
 #' }
 #'
 #'
+#' @importFrom rlang .data
 #'
 #' @export
 plot_pareto <- function(
@@ -640,7 +647,7 @@ plot_pareto <- function(
       dplyr::as_tibble() |>
       dplyr::mutate(
         # Add line break to legend labels
-        group = paste0("Single-objective:\n", trait)
+        group = paste0("Single-objective:\n", .data$trait)
       )
 
     # Make the color and shape palettes
@@ -659,7 +666,6 @@ plot_pareto <- function(
     names(shapes) <- single_groups
 
   }
-
 
   ## if measure information is provided --------------------------------------
 
@@ -770,8 +776,8 @@ plot_pareto <- function(
         ggplot2::geom_point(
           data = single_dat,
           ggplot2::aes(
-            shape = group,
-            fill = group
+            shape = .data$group,
+            fill = .data$group
           ),
           alpha = 0.75,
           size = 3,
@@ -821,10 +827,10 @@ plot_pareto <- function(
         ggplot2::geom_segment(
           data = x_arrow,
           ggplot2::aes(
-            x = x,
-            xend = xend,
-            y = y,
-            yend = yend
+            x = .data$x,
+            xend = .data$xend,
+            y = .data$y,
+            yend = .data$yend
           ),
           inherit.aes = FALSE,
           linewidth = 1,
@@ -841,10 +847,10 @@ plot_pareto <- function(
         ggplot2::geom_segment(
           data = y_arrow,
           ggplot2::aes(
-            x = x,
-            xend = xend,
-            y = y,
-            yend = yend
+            x = .data$x,
+            xend = .data$xend,
+            y = .data$y,
+            yend = .data$yend
           ),
           inherit.aes = FALSE,
           linewidth = 1,
@@ -866,7 +872,7 @@ plot_pareto <- function(
     # add pareto points
     p <- p +
       ggplot2::geom_point(
-        ggplot2::aes(shape = group),
+        ggplot2::aes(shape = .data$group),
         color = "black",
         alpha = 0.5,
         size = 3
@@ -879,7 +885,7 @@ plot_pareto <- function(
       p <- p +
         ggplot2::geom_point(
           data = multi_dat,
-          ggplot2::aes(shape = group),
+          ggplot2::aes(shape = .data$group),
           color = "hotpink",
           alpha = 0.75,
           size = 3

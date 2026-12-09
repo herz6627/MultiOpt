@@ -58,15 +58,16 @@
 #'n_t = 10,
 #'weights_max = 1,
 #'max_steps = 500, # should add more when doing a full run
-#'nda = T,
+#'nda = TRUE,
 #'nd_samples = 500
 #')
 #'
 #'\donttest{
-#'test = rand_multiopt(n_runs = 3, multiopt_args = sa_args, parallel = T)
+#'test = rand_multiopt(n_runs = 3, multiopt_args = sa_args, parallel = TRUE)
 #'str(test)
 #'}
 #'
+#'future::plan(sequential) # close extra sessions
 #'
 rand_multiopt <- function(
     n_runs = 20,
@@ -117,7 +118,8 @@ rand_multiopt <- function(
     out <- future.apply::future_replicate(   # using future apply standardizes seeds, allowing for replication
       n_runs,
       do.call(multiopt_sa, multiopt_args),
-      simplify = F
+      simplify = F,
+      future.packages = "MultiOpt"
     )
 
   }

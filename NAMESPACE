@@ -1,1 +1,5 @@
 exportPattern("^[[:alpha:]]+")
+importFrom("graphics", "hist")
+importFrom("stats", "reorder", "rmultinom", "runif")
+importFrom("utils", "combn")
+importFrom("rlang", ".data")
