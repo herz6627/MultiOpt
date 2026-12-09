@@ -90,25 +90,28 @@ measure_list = measure_list,
 measure_args_list = args_list,
 n_t = 10,
 weights_max = 1,
-max_steps = 50000,
+max_steps = 500, # should add more when doing a full run
 nda = T,
 nd_samples = 500
 )
 
-test = rand_multiopt(n_runs = 5, multiopt_args = sa_args, parallel = T)
-#> Starting simulation at 2026-12-08 20:57:58.44438 
-#> Work completed in 0.33 minutes
+# \donttest{
+test = rand_multiopt(n_runs = 3, multiopt_args = sa_args, parallel = T)
+#> Starting simulation at 2026-12-09 15:11:24.263851 
+#> Work completed in 0.00 minutes
 str(test)
 #> List of 3
-#>  $ measure_summaries: num [1:5, 1:2] 0.755 0.794 0.764 0.744 0.594 ...
+#>  $ measure_summaries: num [1:3, 1:2] 0.745 0.735 0.704 -0.306 -0.222 ...
 #>   ..- attr(*, "dimnames")=List of 2
 #>   .. ..$ : NULL
 #>   .. ..$ : chr [1:2] "x" "y"
-#>  $ individs_selected: num [1:5, 1:100] 0 0 0 0 0 1 0 1 0 0 ...
+#>  $ individs_selected: num [1:3, 1:100] 0 0 0 0 0 0 0 0 0 1 ...
 #>  $ archive          :List of 2
-#>   ..$ archive_summary: num [1:77, 1:2] 0.866 0.86 0.849 0.842 0.78 ...
+#>   ..$ archive_summary: num [1:12, 1:2] 0.8 0.799 0.796 0.735 0.71 ...
 #>   .. ..- attr(*, "dimnames")=List of 2
 #>   .. .. ..$ : NULL
 #>   .. .. ..$ : chr [1:2] "x" "y"
-#>   ..$ archive_weights: num [1:77, 1:100] 0 0 0 0 0 0 0 0 0 0 ...
+#>   ..$ archive_weights: num [1:12, 1:100] 0 0 0 0 0 0 0 0 0 0 ...
+# }
+
 ```

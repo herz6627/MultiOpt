@@ -33,9 +33,12 @@ allele_enrichment(v, w = NULL, loc = NULL, rec = FALSE, direction = 1)
 
   Logical. If TRUE, heterozygotes (1) are treated as 0, enforcing a
   recessive model where only homozygotes for the allele contribute.
-  @param direction numeric scalar. Multiplier applied to the final
-  metric value to control orientation. Use 1 for default direction, -1
-  to invert the sign.
+
+- direction:
+
+  numeric scalar. Multiplier applied to the final metric value to
+  control orientation. Use 1 for default direction, -1 to invert the
+  sign.
 
 ## Value
 

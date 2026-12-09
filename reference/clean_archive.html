@@ -111,12 +111,11 @@ not added to the archive.</p>
 <span class="r-in"><span><span class="va">candidate_summary</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fl">2</span>, y <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">candidate_weights</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.5</span>, <span class="fl">0.6</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="va">archive</span> <span class="op">&lt;-</span> <span class="fu">reconcile_sample_nondominated_archive</span><span class="op">(</span></span></span>
+<span class="r-in"><span><span class="va">out</span> <span class="op">&lt;-</span> <span class="fu">clean_archive</span><span class="op">(</span></span></span>
 <span class="r-in"><span>  summary <span class="op">=</span> <span class="va">candidate_summary</span>,</span></span>
 <span class="r-in"><span>  wts <span class="op">=</span> <span class="va">candidate_weights</span>,</span></span>
 <span class="r-in"><span>  archive <span class="op">=</span> <span class="va">archive</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in reconcile_sample_nondominated_archive(summary = candidate_summary,     wts = candidate_weights, archive = archive):</span> could not find function "reconcile_sample_nondominated_archive"</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

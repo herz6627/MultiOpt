@@ -35,6 +35,10 @@ explore_pareto(
   value does not need to be as large as when used for the full simulated
   annealing run.
 
+- verbose:
+
+  If TRUE, prints status updates while running.
+
 - ...:
 
   The same arguments used to initially run `multiopt_sa`. If you supply

@@ -55,3 +55,81 @@ If you back transform trait values to their original scale then you will
 be possibly maximizing, minimizing, or diversifying.
 
 ## Examples
+
+``` r
+
+# simulate data
+set.seed(12345)
+n = 100
+x = rnorm(n = n, mean = 120, sd = 2)
+y = x * 3 + rnorm(n = n, mean = 0, sd = 20)
+dat = data.frame(x = x, y = y)
+
+trait_list = list(
+x = as.matrix(dat$x),
+y = as.matrix(dat$y)
+)
+
+measure_list = list(
+ x = weighted_mean_of_vector,
+ y = weighted_mean_of_vector
+)
+
+args_list = list(
+ x = NULL,
+ y = list(direction = -1)
+)
+
+# scale data
+trait_list_scaled <- scale_traits(trait_list)
+
+sa_args = list(
+trait_list = trait_list_scaled,
+measure_list = measure_list,
+measure_args_list = args_list,
+n_t = 10, # select 10 individuals
+weights_max = 1, # individuals can only be selected once
+nda = TRUE
+)
+
+# \donttest{
+test = rand_multiopt(n_runs = 3, multiopt_args = sa_args)
+#> Starting simulation at 2026-12-09 15:11:13.397125 
+#> Work completed in 0.08 minutes
+
+# plot the pareto front
+plot_pareto(archive_list = test$archive)
+
+
+# You can also add multi- and single- objective outputs
+
+# single objective simulation
+single_out <-
+ singleopt_context(
+   trait_list = trait_list_scaled,
+   measure_list = measure_list,
+   measure_args_list = args_list,
+   n_t = 10,
+   n_runs = 3,
+   verbose = FALSE
+ )
+
+ plot_pareto(archive_list = test$archive,
+  multi_list = test,
+  single_list = single_out
+ )
+
+
+# and you can additionally add some arrows which helps viewers remember what
+# direction we are trying to optimize.
+
+ plot_pareto(archive_list = test$archive,
+  multi_list = test,
+  single_list = single_out,
+  measure_type = list(x = "maximize", y = "maximize")
+ )
+
+# }
+
+
+```

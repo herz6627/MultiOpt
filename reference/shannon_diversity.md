@@ -36,9 +36,11 @@ shannon_diversity(v, w = NULL, q = 1, direction = 1)
 
   :   Simpson diversity (Hill number q = 2)
 
-  @param direction numeric scalar. Multiplier applied to the final
-  metric value to control orientation. Use 1 for default direction, -1
-  to invert the sign.
+- direction:
+
+  numeric scalar. Multiplier applied to the final metric value to
+  control orientation. Use 1 for default direction, -1 to invert the
+  sign.
 
 ## Value
 

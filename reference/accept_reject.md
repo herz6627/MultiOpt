@@ -43,6 +43,10 @@ accept_reject(
 
   Multiplier when all objectives worsen.
 
+- verbose:
+
+  If TRUE, will warn about temperature adjustments.
+
 ## Value
 
 Logical scalar indicating whether proposal is accepted.
