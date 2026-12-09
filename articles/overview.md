@@ -264,8 +264,8 @@ sa_args = list(
 )
 
 multi_out = rand_multiopt(n_runs = 5, multiopt_args = sa_args, parallel = F)
-#> Starting simulation at 2026-12-09 15:11:36.835216
-#> Work completed in 0.41 minutes
+#> Starting simulation at 2026-12-09 19:39:46.518256
+#> Work completed in 0.62 minutes
 
 str(multi_out)
 #> List of 3
@@ -291,8 +291,8 @@ library(future)
 
 future::plan(multisession, workers = 4) # multisession indicates this is run on current machine
 multi_out = rand_multiopt(n_runs = 5, multiopt_args = sa_args, parallel = T)
-#> Starting simulation at 2026-12-09 15:12:01.926133
-#> Work completed in 0.30 minutes
+#> Starting simulation at 2026-12-09 19:40:24.6215
+#> Work completed in 0.49 minutes
 
 str(multi_out)
 #> List of 3
@@ -426,8 +426,8 @@ sa_args = list(
 )
 
 multi_out = rand_multiopt(n_runs = 10, multiopt_args = sa_args)
-#> Starting simulation at 2026-12-09 15:12:21.564451
-#> Work completed in 0.11 minutes
+#> Starting simulation at 2026-12-09 19:40:56.019354
+#> Work completed in 0.16 minutes
 
 # run multiple rounds of SA
 multi_out_unscaled = unscale_rand_multiopt(trait_list, multi_out)

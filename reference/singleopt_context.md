@@ -158,7 +158,7 @@ singleopt_context(
  measure_list = measure_list,
  measure_args_list = args_list,
  n_t = 10,
- verbose = F
+ verbose = FALSE
 )
 #> $measure_summaries
 #> $measure_summaries$x

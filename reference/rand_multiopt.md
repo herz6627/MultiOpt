@@ -91,14 +91,14 @@ measure_args_list = args_list,
 n_t = 10,
 weights_max = 1,
 max_steps = 500, # should add more when doing a full run
-nda = T,
+nda = TRUE,
 nd_samples = 500
 )
 
 # \donttest{
-test = rand_multiopt(n_runs = 3, multiopt_args = sa_args, parallel = T)
-#> Starting simulation at 2026-12-09 15:11:24.263851 
-#> Work completed in 0.00 minutes
+test = rand_multiopt(n_runs = 3, multiopt_args = sa_args, parallel = TRUE)
+#> Starting simulation at 2026-12-09 19:39:28.8223 
+#> Work completed in 0.01 minutes
 str(test)
 #> List of 3
 #>  $ measure_summaries: num [1:3, 1:2] 0.745 0.735 0.704 -0.306 -0.222 ...
@@ -114,4 +114,5 @@ str(test)
 #>   ..$ archive_weights: num [1:12, 1:100] 0 0 0 0 0 0 0 0 0 0 ...
 # }
 
+future::plan(sequential) # close extra sessions
 ```

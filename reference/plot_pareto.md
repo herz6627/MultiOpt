@@ -94,8 +94,8 @@ nda = TRUE
 
 # \donttest{
 test = rand_multiopt(n_runs = 3, multiopt_args = sa_args)
-#> Starting simulation at 2026-12-09 15:11:13.397125 
-#> Work completed in 0.08 minutes
+#> Starting simulation at 2026-12-09 19:39:12.032206 
+#> Work completed in 0.13 minutes
 
 # plot the pareto front
 plot_pareto(archive_list = test$archive)
@@ -130,6 +130,5 @@ single_out <-
  )
 
 # }
-
 
 ```
