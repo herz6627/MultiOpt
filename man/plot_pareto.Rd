@@ -25,7 +25,8 @@ results from \code{singleopt_context}.}
 
 \item{measure_type}{Optional list of direction of optimization.
 List elements should have the same names as traits in archive_list and
-values should be \code{"minimize"}, \code{"maximize"}, or \code{"diversify"}.}
+values should be \code{"minimize"}, \code{"maximize"}, or \code{"diversify"}. Arrows run along
+the corresponding axis for a trait.}
 }
 \value{
 A patchwork object consisting of multiple ggplot2

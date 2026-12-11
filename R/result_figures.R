@@ -473,7 +473,8 @@ plot_selection_single <- function(
 #'   results from `singleopt_context`.
 #' @param measure_type Optional list of direction of optimization.
 #'   List elements should have the same names as traits in archive_list and
-#'   values should be `"minimize"`, `"maximize"`, or `"diversify"`.
+#'   values should be `"minimize"`, `"maximize"`, or `"diversify"`. Arrows run along
+#'   the corresponding axis for a trait.
 #'
 #' @return A patchwork object consisting of multiple ggplot2
 #'   pairwise scatterplots with shared legends.

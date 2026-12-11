@@ -22,13 +22,13 @@ library(MultiOpt)
 
 # Basics of simulated annealing
 
-# understanding this package: what it does and doesnt do
+# Understanding this package: what it does and doesnt do
 
 # A simple example
 
 ## Loading data
 
-For now we will generate some data to look at. This data is weakly positively correlated.
+For now we will generate some data to look at. This data is comprised of three traits (trait `x`, trait `y`, and trait `z`)which are weakly positively correlated.
 ```{r}
 
 n <- 100 # how many "individuals" we want in our sample
@@ -47,9 +47,8 @@ head(dat)
 ## Formatting data
 
 ### "trait" data
-Expected formatting for trait data is a list of matrices. Here we are just working with vectors, but pairwise matrices of distances (genetic or otherwise) can also but added to the list.
+Expected formatting for trait data is a list of matrices. Here we are just working with vectors, but pairwise matrices (genetic, distance, or otherwise), or genetic matrices can also be added to the list. The package refers to provided data as "trait" data, but this is in the broad sense and can include phenotypic or genotypic data, so long as it can be put into a matrix. 
 
-The package refers to provided data as "trait" data, but this is in the broad sense and can include phenotypic or genotypic data, so long as it can be put into a matrix. 
 ```{r}
 trait_list = list(
   x = as.matrix(dat$x),
@@ -67,9 +66,10 @@ trait_list_scaled <- scale_traits(trait_list)
 
 
 ### Measures
-Now we need to specify what out exact goals are for each of these traits. Some basic goals would be minimizing or maximizing a trait (e.g., minimizing inbreeding vs maximizing genetic diversity), or even maximizing variance (e.g., preserving phenotypes preventing selection when subsetting). There are quite a few options, see `multiopt_sa()` for more details. INSERT TABLE WITH DESCRIPTIONS HERE??? We can pick the direction of the measure in the arguments parameter, described next.
 
-Again, this information needs to be in a list, with each list element being the function we want to use to measure success. For simplicity, we'll just go with summarizing the measures with a mean of our trait data, which are vectors, and thus why we will pick `weighted_mean_of_vector`. Weighting is indicating the mean is modified by how many times an individiual is chosen. 
+Now we need to specify what our exact goals are for each of these traits. Some basic goals would be minimizing or maximizing a trait (e.g., minimizing inbreeding vs maximizing genetic diversity), or even maximizing variance (e.g., preserving phenotypes preventing selection when subsetting). There are quite a few options, see `vignette("Measures")` for more details. We can pick the direction of the measure in the arguments parameter, described next.
+
+Again, this information needs to be in a list, with each list element being the function we want to use to measure success. For simplicity, we'll just go with summarizing the measures with a mean of our trait data, which are vectors, and thus why we will pick the `weighted_mean_of_vector` measure option.
 ```{r}
 measure_list = list(
   x = weighted_mean_of_vector,
@@ -79,9 +79,10 @@ measure_list = list(
 ```
 
 ### Measure arguments
-Some arguments require specialized parameter specification; here is where you can add those details. The arguments are also where you can specify what direction of success you are interested in (minimizing or maximizing, specified by direction = 1 or -1). Again, this needs to be a list. All trait names need to match between the trait, measures, and argument lists.
 
-Let's choose to maximize the first two traits (`x`, and `y`), but minimize `z`. Since we are just doing a simple mean, we dont need to supply any other arguments
+Some arguments require specialized parameter specification; here is where you can add those details. The arguments are also where you can specify what direction of success you are interested in (maximizing or minimizing, specified by direction = 1 or -1 respectively). Again, this needs to be a list. All trait names need to match between the trait, measures, and argument lists.
+
+Let's choose to maximize the first two traits (`x`, and `y`), but minimize `z`. Since we are just doing a simple mean, we don't need to supply any other arguments.
 ```{r}
 args_list = list(
   x = NULL, # dont need any special arguments here
@@ -93,17 +94,21 @@ args_list = list(
 
 ## A basic analysis
 
-```{r}
-# how many "individuals" or samples we want in the final population
-n_t = 50 
+First, we want to specify how many "individuals" (or cuttings or species or whatever you have) we want to have in our collection.
 
+```{r}
+n_t = 50 
+```
+
+We can optionally specify the minimun and maximum number of times an "individual" can be selected for a collection. For this example, we will only allow an individual to be selected once.
+
+```{r}
 # maximum number of times an individual can be chosen in the population. 
 # Here we are selecting an individual a maximum time of 1. 
 # You could select an individual multiple times for example when taking cuttings or collecting seeds from a selfed individual.
 weights_max = 1 
 
-# initial_weights = sample(c(rep(1, n_t), rep(0, n-n_t))) # if you have an idea of what individuals are going to be best you can start the simulation off with those. There we are just picking the first `n_t` individuals. This argument isnt needed if specifying n_t.
-
+# initial_weights = sample(c(rep(1, n_t), rep(0, n-n_t))) # if you have an idea of what individuals are going to be best you can start the simulation off with those. Here we are just picking the first `n_t` individuals. This argument isnt needed if specifying n_t.
 
 ```
 
@@ -128,7 +133,7 @@ plot(out$chain$values[,2], type = "l") # trait y
 plot(out$chain$values[,3], type = "l") # trait z
 ```
 
-What we want to see an lots of bouncing around in the beginning, indicating the algorithm was exploring. As the temperature cools, we want to see a gradual increase in value, with the final iterations being fairly stable. With three trait dimentions the trait relationships can get a bit convoluted. Here we can see very nice simulation results of our "chain" (what the algorithm decided as the temperature cooled) for two of the traits (`x` and `y`), but the opposite of what we would expect for the last trait (`z`). If we think back to how we generated our data, we made all the traits weakly positively correlated, then chose to maximize two of them and minimize the last one. So it was easy for the algorithm to maximize two traits (since they were positively correlated), but since the last trait was going in the opposite direction, it was not prioritized (as two traits being improved is better one trait improving). So these results make sense in the setup we provided. 
+What we want to see an lots of bouncing around in the beginning, indicating the algorithm was exploring. As the temperature cools (Index increases; x-axis), we want to see a gradual increase in value, with the final iterations being fairly stable. With three trait dimensions the trait relationships can get a bit convoluted. Here we can see very nice simulation results of our "chain" (what the algorithm decided as the temperature cooled) for two of the traits (`x` and `y`), but the opposite of what we would expect for the last trait (`z`). If we think back to how we generated our data, we made all the traits weakly positively correlated, then chose to maximize two of them and minimize the last one. So it was easy for the algorithm to maximize two traits (since they were positively correlated), but since the last trait was going in the opposite direction, it was not prioritized (as two traits being improved is better one trait improving). So these results make sense in the setup we provided. 
 
 
 We can also back transform the output to make the results a bit more interpretable.
@@ -143,12 +148,16 @@ plot(out_unscaled$chain$values[,3], type = "l") # trait z
 
 
 ## Understanding what parameter settings are doing
+
 One of the limitations with simulated annealing is that you will need to modify 
 the starting parameters for each new combination of data and objective, as the
 analysis can be quite sensitive to each of the settings
 
 temperature (min and max)
 iterations (max_steps)
+weights
+p_depends_delts
+acceptance multipliers
 
 
 
@@ -159,22 +168,22 @@ Simulated annealing, by definition, is a stochastic optimizer. As such, it is al
 results of each simulated annealing run will result in slightly different final results. 
 As such, it would be good practice to run the process a few times to confirm the general 
 range of expected values. Replication will also allow you to see which individuals are
-more frequently selected for the final populaiton mix, allowing you to prioritize which 
+more frequently selected for the final population mix, allowing you to prioritize which 
 individuals to select for your goals.
 
 
-MultiOpt has a wrapper for `multiopt_sa` that allows for replication of simulated annealing
+MultiOpt has a wrapper for `multiopt_sa()` that allows for replication of simulated annealing
 with a simplified output of the results, making it easier to get a nice list of
-replicated results: `rand_multiopt``. Parameters are virtually the same between 
-`multiopt_sa` and `rand_multiopt` since they are doing the same task. The only additional
-information `rand_multiopt` needs is how many times you want to repeat the analysis (`n_runs`),
+replicated results: `rand_multiopt()`. Parameters are virtually the same between 
+`multiopt_sa()` and `rand_multiopt()` since they are doing the same task. The only additional
+information `rand_multiopt()` needs is how many times you want to repeat the analysis (`n_runs`)
 and if you want to run the repeats in parallel (`parallel`). Note that it probably
 isn't necessary to run analyses in parallel unless you are doing a lot of replicates or very long
 simulations.
 
 
-
 Using the same data and settings we generated earlier, the setup is very similar:
+
 ```{r}
 # arguments for simulated annealing need to go into a named list
 sa_args = list(
@@ -183,27 +192,37 @@ sa_args = list(
   measure_args_list = args_list,
   n_t = n_t, 
   weights_max = weights_max,
-  max_t = 2,
+  max_t = 1,
   max_steps = 5000, # this should be increased when running an actual analysis
-  nda = T,
-  nd_samples = 500
+  nda = TRUE, # we are going to save the non-dominated archive, discussed later
+  nd_samples = 20
 )
 
-multi_out = rand_multiopt(n_runs = 5, multiopt_args = sa_args, parallel = F)
+multi_out = rand_multiopt(n_runs = 5, # how many replicates we want
+                          multiopt_args = sa_args, 
+                          parallel = F)
 
 str(multi_out)
 
 ```
 
+The model output gives us 3 outputs:
+- `measure_summaries`: these are the output calculates for each of the measure functions we selected earlier for each of our traits. Since we are doing 3 replicates of simulated annealing on 3 traits, we have a 3X3 table.
+- `individs_selected`: each row corresponds to each replicate simulation and each column corresponds to each individual provided in the trait dataset, here we have 100 individuals. This output is binary values indicating if an individual was selected for the optimized collection in each replicate (0 = not selected, 1 = selected).
+- `archive`: since we set nda = TRUE, we saved archive output, or non-dominated archive (nda) values. These are values where 1 objective as good or better than previous rounds in the simulation, but worse in other objectives. These are the combinations where we see a tradeoff between objectives. `archive` will contain the measure summaries and selected individuals in the same fashion as `measure_summaries` and `individs_selected`. Archive values can be plotted to examine the Pareto Front, which we will discuss later. It wouldn't make sense to try and collect these values if you are only examining 1 objective since you can't have trade offs between goals in this scenario.
+
 
 To run in parallel you simply need to set up the session and specify `parallel = T`:
-```{r}
+```{r, eval = FALSE}
+
 library(future)
 
-future::plan(multisession, workers = 4) # multisession indicates this is run on current machine
-multi_out = rand_multiopt(n_runs = 5, multiopt_args = sa_args, parallel = T)
+future::plan(multisession, workers = 2) # multisession indicates this is run on current machine
 
-str(multi_out)
+multi_out = rand_multiopt(n_runs = 2, 
+                          multiopt_args = sa_args, 
+                          parallel = TRUE # this time we will set this to TRUE
+                          )
 
 ```
 
@@ -213,7 +232,7 @@ And let's look at the results for the first two objectives (traits):
 plot(multi_out$measure_summaries)
 ```
 
-As you can see, results are similar for each iteration but not quite the same. 
+As you can see, results are generally similar for each iteration but not quite the same. 
 
 
 
@@ -228,10 +247,10 @@ improve an objective without sacrificing performance in at least one other objec
 
 In short, the Pareto Front shows us what the best-case solutions are when there are trade-offs.
 The collection of these non-dominated solutions are the Pareto Front, or the "archive."
-An archive can be generated by both `multiopt_sa` and `rand_multiopt` with the setting `nda`.
-all the archive values generated by each run in `rand_multiopt` are combined into a single
+An archive can be generated by both `multiopt_sa()` and `rand_multiopt()` with the setting `nda = TRUE`.
+All the archive values generated by each run in `rand_multiopt()` are combined into a single
 archive, which is helpful to give a more complete idea of what the tradeoffs are. 
-If you wish to try and get more values for your archive you can use `expplor_pareto`,
+If you wish to try and get more values for your archive you can use `expplor_pareto()`,
 which uses the already generated Pareto Front as a starting point to keep looking 
 for non-dominated solutions.
 
@@ -242,24 +261,26 @@ pareto_out = explore_pareto(
   trait_list = trait_list_scaled,
   measure_list = measure_list,
   measure_args_list = args_list,
-  n_t = 50,
+  n_t = n_t,
   weights_max = weights_max,
-  max_t = 2,
-  nd_samples = 200,
+  max_t = 2, # we can increase the temperature to encourage exploration
+  nd_samples = 20,
   verbose = F
 )
 
-plot(pareto_out$archive_summary)
+plot(pareto_out$archive_summary[,1], pareto_out$archive_summary[,2]) # x vs y 
+plot(pareto_out$archive_summary[,1], pareto_out$archive_summary[,3]) # x vs z
 ```
 
 
 #### comparing multi-objective to single objective
+
 In addition to the Pareto Front, it can be helpful to look at the trade offs
 when looking at a single objective vs multi-objective goals. If there is a small
-tradeoff between two objectives, you don't really need to even measure both of them.
+trade off between two objectives, you don't really need to even measure both of them.
 
 
-`singleopt_context` runs single-objective simulated annealing for each of the provided
+`singleopt_context()` runs single-objective simulated annealing for each of the provided
 traits and calculates the resulting measures for each of the other traits. This analysis,
 in combination with the Pareto Front gives a fairly complete view of the trade-offs
 between objectives.
@@ -267,6 +288,8 @@ between objectives.
 
 Here is a full analysis in one swoop:
 ```{r}
+
+# generate data
 n <- 500 # how many individuals to generate trait data for
 
 # strongly + correlated
@@ -277,14 +300,13 @@ z = y * 2 + rnorm(n = n, mean = 0, sd = 5)
 
 dat_strong_p = data.frame(x = x, y = y, z = z)
 
+
+# format data
 trait_list = list(
   x = as.matrix(dat_strong_p$x),
   y = as.matrix(dat_strong_p$y),
   z = as.matrix(dat_strong_p$z)
 )
-
-
-trait_list_scaled <- scale_traits(trait_list) # scale trait data
 
 measure_list = list(
   x = weighted_mean_of_vector,
@@ -298,8 +320,8 @@ args_list = list(
   z = NULL
 )
 
-n_t = 50
-weights_max = 1
+n_t = 50 # how many individuals for our final collection
+weights_max = 1 # maximum times an individual can be selected for a collection
 
 sa_args = list(
   trait_list = trait_list_scaled,
@@ -308,18 +330,24 @@ sa_args = list(
   n_t = 50, weights_max = 1,
   max_t = 2,
   max_steps = 5000, # this is quite short, but will give a general idea
-  nda = T,
+  nda = TRUE,
   nd_samples = 200,
-  verbose = F
+  verbose = FALSE,
+  p_depends_delta = TRUE
 
 )
 
-multi_out = rand_multiopt(n_runs = 10, multiopt_args = sa_args)
+# run multiple rounds of simulated annealing for multiple objectives
+multi_out = rand_multiopt(n_runs = 10, 
+                          multiopt_args = sa_args)
 
-# run multiple rounds of SA
+# unscale output
 multi_out_unscaled = unscale_rand_multiopt(trait_list, multi_out)
 
 # explore pareto more
+
+nrow(multi_out$archive$archive_summary) # we already have a few observations in the archive but we'll add some more for good measure
+
 pareto_out = explore_pareto(
   multi_out$archive,
   trait_list = trait_list_scaled,
@@ -329,8 +357,8 @@ pareto_out = explore_pareto(
   weights_max = 1,
   max_t = 2,
   max_steps = 5000,
-  nd_samples = 500,
-  verbose = F
+  nd_samples = 60, # cut off the archive search if we get 60 observations
+  verbose = FALSE
 )
 
 pareto_unscaled = unscale_archive(trait_list, pareto_out)
@@ -350,6 +378,7 @@ single_out_unscaled = unscale_singleopt(trait_list, single_out)
 ```
 
 
+# Visulize outputs
 MultiOpt has a couple helper functions to make some quick summary plots. Here
 we can look at the Pareto Front using plot_pareto().
 
@@ -361,7 +390,12 @@ library(ggplot2)
 plot_pareto(
   archive_list = pareto_unscaled,
   multi_list = multi_out_unscaled, # optional
-  single_list = single_out_unscaled # optional
+  single_list = single_out_unscaled, # optional
+  measure_type = list(
+    x = "maximize",
+    y = "minimize",
+    z = "maximize"
+  ) # optional; we can even add some nice little arrows to help us keep track of what direction our selection objective is.
 )
 
 ```
@@ -373,8 +407,8 @@ plot_selection(multi_out_unscaled$individs_selected, trait_list = trait_list)
 # and for the single objective optimization results, we can look at who was 
 # selected in the context of the other traits
 plot_selection_single(single_out_unscaled$individs_selected, trait_list = trait_list)
-```
 
+```
 
 
 And there is even a function to help make pretty chain plots all in one go.
