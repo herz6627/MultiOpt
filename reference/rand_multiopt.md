@@ -97,7 +97,7 @@ nd_samples = 500
 
 # \donttest{
 test = rand_multiopt(n_runs = 3, multiopt_args = sa_args, parallel = TRUE)
-#> Starting simulation at 2026-12-09 19:39:28.8223 
+#> Starting simulation at 2026-12-11 14:37:47.937438 
 #> Work completed in 0.01 minutes
 str(test)
 #> List of 3

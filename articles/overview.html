@@ -72,7 +72,7 @@
 </h2>
 </div>
 <div class="section level2">
-<h2 id="understanding-this-package-what-it-does-and-doesnt-do">understanding this package: what it does and doesnt do<a class="anchor" aria-label="anchor" href="#understanding-this-package-what-it-does-and-doesnt-do"></a>
+<h2 id="understanding-this-package-what-it-does-and-doesnt-do">Understanding this package: what it does and doesnt do<a class="anchor" aria-label="anchor" href="#understanding-this-package-what-it-does-and-doesnt-do"></a>
 </h2>
 </div>
 <div class="section level2">
@@ -81,8 +81,9 @@
 <div class="section level3">
 <h3 id="loading-data">Loading data<a class="anchor" aria-label="anchor" href="#loading-data"></a>
 </h3>
-<p>For now we will generate some data to look at. This data is weakly
-positively correlated.</p>
+<p>For now we will generate some data to look at. This data is comprised
+of three traits (trait <code>x</code>, trait <code>y</code>, and trait
+<code>z</code>)which are weakly positively correlated.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span></span>
 <span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">100</span> <span class="co"># how many "individuals" we want in our sample</span></span>
@@ -110,11 +111,11 @@ positively correlated.</p>
 <h4 id="trait-data">“trait” data<a class="anchor" aria-label="anchor" href="#trait-data"></a>
 </h4>
 <p>Expected formatting for trait data is a list of matrices. Here we are
-just working with vectors, but pairwise matrices of distances (genetic
-or otherwise) can also but added to the list.</p>
-<p>The package refers to provided data as “trait” data, but this is in
-the broad sense and can include phenotypic or genotypic data, so long as
-it can be put into a matrix.</p>
+just working with vectors, but pairwise matrices (genetic, distance, or
+otherwise), or genetic matrices can also be added to the list. The
+package refers to provided data as “trait” data, but this is in the
+broad sense and can include phenotypic or genotypic data, so long as it
+can be put into a matrix.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">trait_list</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>  x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">as.matrix</a></span><span class="op">(</span><span class="va">dat</span><span class="op">$</span><span class="va">x</span><span class="op">)</span>,</span>
@@ -136,20 +137,18 @@ annealing. Fortunately, we have a function to do so.</p>
 <div class="section level4">
 <h4 id="measures">Measures<a class="anchor" aria-label="anchor" href="#measures"></a>
 </h4>
-<p>Now we need to specify what out exact goals are for each of these
+<p>Now we need to specify what our exact goals are for each of these
 traits. Some basic goals would be minimizing or maximizing a trait
 (e.g., minimizing inbreeding vs maximizing genetic diversity), or even
 maximizing variance (e.g., preserving phenotypes preventing selection
 when subsetting). There are quite a few options, see
-<code><a href="../reference/multiopt_sa.html">multiopt_sa()</a></code> for more details. INSERT TABLE WITH
-DESCRIPTIONS HERE??? We can pick the direction of the measure in the
-arguments parameter, described next.</p>
+<code><a href="../articles/Measures.html">vignette("Measures")</a></code> for more details. We can pick the
+direction of the measure in the arguments parameter, described next.</p>
 <p>Again, this information needs to be in a list, with each list element
 being the function we want to use to measure success. For simplicity,
 we’ll just go with summarizing the measures with a mean of our trait
-data, which are vectors, and thus why we will pick
-<code>weighted_mean_of_vector</code>. Weighting is indicating the mean
-is modified by how many times an individiual is chosen.</p>
+data, which are vectors, and thus why we will pick the
+<code>weighted_mean_of_vector</code> measure option.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">measure_list</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>  x <span class="op">=</span> <span class="va">weighted_mean_of_vector</span>,</span>
@@ -162,13 +161,13 @@ is modified by how many times an individiual is chosen.</p>
 </h4>
 <p>Some arguments require specialized parameter specification; here is
 where you can add those details. The arguments are also where you can
-specify what direction of success you are interested in (minimizing or
-maximizing, specified by direction = 1 or -1). Again, this needs to be a
-list. All trait names need to match between the trait, measures, and
-argument lists.</p>
+specify what direction of success you are interested in (maximizing or
+minimizing, specified by direction = 1 or -1 respectively). Again, this
+needs to be a list. All trait names need to match between the trait,
+measures, and argument lists.</p>
 <p>Let’s choose to maximize the first two traits (<code>x</code>, and
 <code>y</code>), but minimize <code>z</code>. Since we are just doing a
-simple mean, we dont need to supply any other arguments</p>
+simple mean, we don’t need to supply any other arguments.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">args_list</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>  x <span class="op">=</span> <span class="cn">NULL</span>, <span class="co"># dont need any special arguments here</span></span>
@@ -180,18 +179,22 @@ simple mean, we dont need to supply any other arguments</p>
 <div class="section level3">
 <h3 id="a-basic-analysis">A basic analysis<a class="anchor" aria-label="anchor" href="#a-basic-analysis"></a>
 </h3>
+<p>First, we want to specify how many “individuals” (or cuttings or
+species or whatever you have) we want to have in our collection.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># how many "individuals" or samples we want in the final population</span></span>
-<span><span class="va">n_t</span> <span class="op">=</span> <span class="fl">50</span> </span>
-<span></span>
-<span><span class="co"># maximum number of times an individual can be chosen in the population. </span></span>
+<code class="sourceCode R"><span><span class="va">n_t</span> <span class="op">=</span> <span class="fl">50</span> </span></code></pre></div>
+<p>We can optionally specify the minimun and maximum number of times an
+“individual” can be selected for a collection. For this example, we will
+only allow an individual to be selected once.</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># maximum number of times an individual can be chosen in the population. </span></span>
 <span><span class="co"># Here we are selecting an individual a maximum time of 1. </span></span>
 <span><span class="co"># You could select an individual multiple times for example when taking cuttings or collecting seeds from a selfed individual.</span></span>
 <span><span class="va">weights_max</span> <span class="op">=</span> <span class="fl">1</span> </span>
 <span></span>
-<span><span class="co"># initial_weights = sample(c(rep(1, n_t), rep(0, n-n_t))) # if you have an idea of what individuals are going to be best you can start the simulation off with those. There we are just picking the first `n_t` individuals. This argument isnt needed if specifying n_t.</span></span></code></pre></div>
+<span><span class="co"># initial_weights = sample(c(rep(1, n_t), rep(0, n-n_t))) # if you have an idea of what individuals are going to be best you can start the simulation off with those. Here we are just picking the first `n_t` individuals. This argument isnt needed if specifying n_t.</span></span></code></pre></div>
 <p>And with that we can start a simulation:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">out</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multiopt_sa.html">multiopt_sa</a></span><span class="op">(</span></span>
 <span>  trait_list <span class="op">=</span> <span class="va">trait_list_scaled</span>,</span>
 <span>  measure_list <span class="op">=</span> <span class="va">measure_list</span>,</span>
@@ -203,43 +206,44 @@ simple mean, we dont need to supply any other arguments</p>
 <div class="section level4">
 <h4 id="take-a-look-at-the-results">Take a look at the results<a class="anchor" aria-label="anchor" href="#take-a-look-at-the-results"></a>
 </h4>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">out</span><span class="op">$</span><span class="va">chain</span><span class="op">$</span><span class="va">values</span><span class="op">[</span>,<span class="fl">1</span><span class="op">]</span>, type <span class="op">=</span> <span class="st">"l"</span><span class="op">)</span> <span class="co"># trait x</span></span></code></pre></div>
-<p><img src="overview_files/figure-html/unnamed-chunk-9-1.png" class="r-plt" alt="" width="700"></p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">out</span><span class="op">$</span><span class="va">chain</span><span class="op">$</span><span class="va">values</span><span class="op">[</span>,<span class="fl">2</span><span class="op">]</span>, type <span class="op">=</span> <span class="st">"l"</span><span class="op">)</span> <span class="co"># trait y</span></span></code></pre></div>
-<p><img src="overview_files/figure-html/unnamed-chunk-9-2.png" class="r-plt" alt="" width="700"></p>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">out</span><span class="op">$</span><span class="va">chain</span><span class="op">$</span><span class="va">values</span><span class="op">[</span>,<span class="fl">1</span><span class="op">]</span>, type <span class="op">=</span> <span class="st">"l"</span><span class="op">)</span> <span class="co"># trait x</span></span></code></pre></div>
+<p><img src="overview_files/figure-html/unnamed-chunk-10-1.png" class="r-plt" alt="" width="700"></p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">out</span><span class="op">$</span><span class="va">chain</span><span class="op">$</span><span class="va">values</span><span class="op">[</span>,<span class="fl">2</span><span class="op">]</span>, type <span class="op">=</span> <span class="st">"l"</span><span class="op">)</span> <span class="co"># trait y</span></span></code></pre></div>
+<p><img src="overview_files/figure-html/unnamed-chunk-10-2.png" class="r-plt" alt="" width="700"></p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">out</span><span class="op">$</span><span class="va">chain</span><span class="op">$</span><span class="va">values</span><span class="op">[</span>,<span class="fl">3</span><span class="op">]</span>, type <span class="op">=</span> <span class="st">"l"</span><span class="op">)</span> <span class="co"># trait z</span></span></code></pre></div>
-<p><img src="overview_files/figure-html/unnamed-chunk-9-3.png" class="r-plt" alt="" width="700"></p>
+<p><img src="overview_files/figure-html/unnamed-chunk-10-3.png" class="r-plt" alt="" width="700"></p>
 <p>What we want to see an lots of bouncing around in the beginning,
-indicating the algorithm was exploring. As the temperature cools, we
-want to see a gradual increase in value, with the final iterations being
-fairly stable. With three trait dimentions the trait relationships can
-get a bit convoluted. Here we can see very nice simulation results of
-our “chain” (what the algorithm decided as the temperature cooled) for
-two of the traits (<code>x</code> and <code>y</code>), but the opposite
-of what we would expect for the last trait (<code>z</code>). If we think
-back to how we generated our data, we made all the traits weakly
-positively correlated, then chose to maximize two of them and minimize
-the last one. So it was easy for the algorithm to maximize two traits
-(since they were positively correlated), but since the last trait was
-going in the opposite direction, it was not prioritized (as two traits
-being improved is better one trait improving). So these results make
-sense in the setup we provided.</p>
+indicating the algorithm was exploring. As the temperature cools (Index
+increases; x-axis), we want to see a gradual increase in value, with the
+final iterations being fairly stable. With three trait dimensions the
+trait relationships can get a bit convoluted. Here we can see very nice
+simulation results of our “chain” (what the algorithm decided as the
+temperature cooled) for two of the traits (<code>x</code> and
+<code>y</code>), but the opposite of what we would expect for the last
+trait (<code>z</code>). If we think back to how we generated our data,
+we made all the traits weakly positively correlated, then chose to
+maximize two of them and minimize the last one. So it was easy for the
+algorithm to maximize two traits (since they were positively
+correlated), but since the last trait was going in the opposite
+direction, it was not prioritized (as two traits being improved is
+better one trait improving). So these results make sense in the setup we
+provided.</p>
 <p>We can also back transform the output to make the results a bit more
 interpretable.</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">out_unscaled</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/unscale_multiopt.html">unscale_multiopt</a></span><span class="op">(</span>trait_list <span class="op">=</span> <span class="va">trait_list</span>, multiopt_output <span class="op">=</span> <span class="va">out</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">out_unscaled</span><span class="op">$</span><span class="va">chain</span><span class="op">$</span><span class="va">values</span><span class="op">[</span>,<span class="fl">1</span><span class="op">]</span>, type <span class="op">=</span> <span class="st">"l"</span><span class="op">)</span> <span class="co"># trait x</span></span></code></pre></div>
-<p><img src="overview_files/figure-html/unnamed-chunk-10-1.png" class="r-plt" alt="" width="700"></p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">out_unscaled</span><span class="op">$</span><span class="va">chain</span><span class="op">$</span><span class="va">values</span><span class="op">[</span>,<span class="fl">2</span><span class="op">]</span>, type <span class="op">=</span> <span class="st">"l"</span><span class="op">)</span> <span class="co"># trait y</span></span></code></pre></div>
-<p><img src="overview_files/figure-html/unnamed-chunk-10-2.png" class="r-plt" alt="" width="700"></p>
+<p><img src="overview_files/figure-html/unnamed-chunk-11-1.png" class="r-plt" alt="" width="700"></p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">out_unscaled</span><span class="op">$</span><span class="va">chain</span><span class="op">$</span><span class="va">values</span><span class="op">[</span>,<span class="fl">2</span><span class="op">]</span>, type <span class="op">=</span> <span class="st">"l"</span><span class="op">)</span> <span class="co"># trait y</span></span></code></pre></div>
+<p><img src="overview_files/figure-html/unnamed-chunk-11-2.png" class="r-plt" alt="" width="700"></p>
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">out_unscaled</span><span class="op">$</span><span class="va">chain</span><span class="op">$</span><span class="va">values</span><span class="op">[</span>,<span class="fl">3</span><span class="op">]</span>, type <span class="op">=</span> <span class="st">"l"</span><span class="op">)</span> <span class="co"># trait z</span></span></code></pre></div>
-<p><img src="overview_files/figure-html/unnamed-chunk-10-3.png" class="r-plt" alt="" width="700"></p>
+<p><img src="overview_files/figure-html/unnamed-chunk-11-3.png" class="r-plt" alt="" width="700"></p>
 </div>
 </div>
 <div class="section level3">
@@ -249,7 +253,8 @@ interpretable.</p>
 to modify the starting parameters for each new combination of data and
 objective, as the analysis can be quite sensitive to each of the
 settings</p>
-<p>temperature (min and max) iterations (max_steps)</p>
+<p>temperature (min and max) iterations (max_steps) weights
+p_depends_delts acceptance multipliers</p>
 </div>
 <div class="section level3">
 <h3 id="a-more-complicated-analysis">A more complicated analysis<a class="anchor" aria-label="anchor" href="#a-more-complicated-analysis"></a>
@@ -262,18 +267,23 @@ such, it is almost certain that results of each simulated annealing run
 will result in slightly different final results. As such, it would be
 good practice to run the process a few times to confirm the general
 range of expected values. Replication will also allow you to see which
-individuals are more frequently selected for the final populaiton mix,
+individuals are more frequently selected for the final population mix,
 allowing you to prioritize which individuals to select for your
 goals.</p>
-<p>MultiOpt has a wrapper for <code>multiopt_sa</code> that allows for
+<p>MultiOpt has a wrapper for <code><a href="../reference/multiopt_sa.html">multiopt_sa()</a></code> that allows for
 replication of simulated annealing with a simplified output of the
 results, making it easier to get a nice list of replicated results:
-<code>rand_multiopt``. Parameters are virtually the same between</code>multiopt_sa<code>and</code>rand_multiopt<code>since they are doing the same task. The only additional information</code>rand_multiopt<code>needs is how many times you want to repeat the analysis (</code>n_runs<code>), and if you want to run the repeats in parallel (</code>parallel`).
-Note that it probably isn’t necessary to run analyses in parallel unless
-you are doing a lot of replicates or very long simulations.</p>
+<code><a href="../reference/rand_multiopt.html">rand_multiopt()</a></code>. Parameters are virtually the same between
+<code><a href="../reference/multiopt_sa.html">multiopt_sa()</a></code> and <code><a href="../reference/rand_multiopt.html">rand_multiopt()</a></code> since they
+are doing the same task. The only additional information
+<code><a href="../reference/rand_multiopt.html">rand_multiopt()</a></code> needs is how many times you want to repeat
+the analysis (<code>n_runs</code>) and if you want to run the repeats in
+parallel (<code>parallel</code>). Note that it probably isn’t necessary
+to run analyses in parallel unless you are doing a lot of replicates or
+very long simulations.</p>
 <p>Using the same data and settings we generated earlier, the setup is
 very similar:</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># arguments for simulated annealing need to go into a named list</span></span>
 <span><span class="va">sa_args</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>  trait_list <span class="op">=</span> <span class="va">trait_list_scaled</span>,</span>
@@ -281,59 +291,70 @@ very similar:</p>
 <span>  measure_args_list <span class="op">=</span> <span class="va">args_list</span>,</span>
 <span>  n_t <span class="op">=</span> <span class="va">n_t</span>, </span>
 <span>  weights_max <span class="op">=</span> <span class="va">weights_max</span>,</span>
-<span>  max_t <span class="op">=</span> <span class="fl">2</span>,</span>
+<span>  max_t <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  max_steps <span class="op">=</span> <span class="fl">5000</span>, <span class="co"># this should be increased when running an actual analysis</span></span>
-<span>  nda <span class="op">=</span> <span class="cn">T</span>,</span>
-<span>  nd_samples <span class="op">=</span> <span class="fl">500</span></span>
+<span>  nda <span class="op">=</span> <span class="cn">TRUE</span>, <span class="co"># we are going to save the non-dominated archive, discussed later</span></span>
+<span>  nd_samples <span class="op">=</span> <span class="fl">20</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">multi_out</span> <span class="op">=</span> <span class="fu"><a href="../reference/rand_multiopt.html">rand_multiopt</a></span><span class="op">(</span>n_runs <span class="op">=</span> <span class="fl">5</span>, multiopt_args <span class="op">=</span> <span class="va">sa_args</span>, parallel <span class="op">=</span> <span class="cn">F</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Starting simulation at 2026-12-09 19:39:46.518256</span></span>
-<span><span class="co">#&gt; Work completed in 0.62 minutes</span></span>
+<span><span class="va">multi_out</span> <span class="op">=</span> <span class="fu"><a href="../reference/rand_multiopt.html">rand_multiopt</a></span><span class="op">(</span>n_runs <span class="op">=</span> <span class="fl">5</span>, <span class="co"># how many replicates we want</span></span>
+<span>                          multiopt_args <span class="op">=</span> <span class="va">sa_args</span>, </span>
+<span>                          parallel <span class="op">=</span> <span class="cn">F</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Starting simulation at 2026-12-11 14:38:05.462067</span></span>
+<span><span class="co">#&gt; Work completed in 0.00 minutes</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/str.html" class="external-link">str</a></span><span class="op">(</span><span class="va">multi_out</span><span class="op">)</span></span>
 <span><span class="co">#&gt; List of 3</span></span>
-<span><span class="co">#&gt;  $ measure_summaries: num [1:5, 1:3] 0.655 0.667 0.656 0.664 0.627 ...</span></span>
+<span><span class="co">#&gt;  $ measure_summaries: num [1:5, 1:3] 0.526 0.552 0.555 0.535 0.515 ...</span></span>
 <span><span class="co">#&gt;   ..- attr(*, "dimnames")=List of 2</span></span>
 <span><span class="co">#&gt;   .. ..$ : NULL</span></span>
 <span><span class="co">#&gt;   .. ..$ : chr [1:3] "x" "y" "z"</span></span>
-<span><span class="co">#&gt;  $ individs_selected: num [1:5, 1:100] 1 1 1 0 1 1 1 1 0 1 ...</span></span>
+<span><span class="co">#&gt;  $ individs_selected: num [1:5, 1:100] 0 0 0 0 1 0 0 0 0 1 ...</span></span>
 <span><span class="co">#&gt;  $ archive          :List of 2</span></span>
-<span><span class="co">#&gt;   ..$ archive_summary: num [1:4, 1:3] 0.665 0.669 0.673 0.678 0.668 ...</span></span>
+<span><span class="co">#&gt;   ..$ archive_summary: num [1:2, 1:3] 0.562 0.559 0.558 0.57 -0.533 ...</span></span>
 <span><span class="co">#&gt;   .. ..- attr(*, "dimnames")=List of 2</span></span>
 <span><span class="co">#&gt;   .. .. ..$ : NULL</span></span>
 <span><span class="co">#&gt;   .. .. ..$ : chr [1:3] "x" "y" "z"</span></span>
-<span><span class="co">#&gt;   ..$ archive_weights: num [1:4, 1:100] 0 0 1 1 0 1 1 0 1 1 ...</span></span></code></pre></div>
+<span><span class="co">#&gt;   ..$ archive_weights: num [1:2, 1:100] 0 0 0 0 1 1 1 1 1 1 ...</span></span></code></pre></div>
+<p>The model output gives us 3 outputs: -
+<code>measure_summaries</code>: these are the output calculates for each
+of the measure functions we selected earlier for each of our traits.
+Since we are doing 3 replicates of simulated annealing on 3 traits, we
+have a 3X3 table. - <code>individs_selected</code>: each row corresponds
+to each replicate simulation and each column corresponds to each
+individual provided in the trait dataset, here we have 100 individuals.
+This output is binary values indicating if an individual was selected
+for the optimized collection in each replicate (0 = not selected, 1 =
+selected). - <code>archive</code>: since we set nda = TRUE, we saved
+archive output, or non-dominated archive (nda) values. These are values
+where 1 objective as good or better than previous rounds in the
+simulation, but worse in other objectives. These are the combinations
+where we see a tradeoff between objectives. <code>archive</code> will
+contain the measure summaries and selected individuals in the same
+fashion as <code>measure_summaries</code> and
+<code>individs_selected</code>. Archive values can be plotted to examine
+the Pareto Front, which we will discuss later. It wouldn’t make sense to
+try and collect these values if you are only examining 1 objective since
+you can’t have trade offs between goals in this scenario.</p>
 <p>To run in parallel you simply need to set up the session and specify
 <code>parallel = T</code>:</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://future.futureverse.org" class="external-link">future</a></span><span class="op">)</span></span>
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://future.futureverse.org" class="external-link">future</a></span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">future</span><span class="fu">::</span><span class="fu"><a href="https://future.futureverse.org/reference/plan.html" class="external-link">plan</a></span><span class="op">(</span><span class="va">multisession</span>, workers <span class="op">=</span> <span class="fl">4</span><span class="op">)</span> <span class="co"># multisession indicates this is run on current machine</span></span>
-<span><span class="va">multi_out</span> <span class="op">=</span> <span class="fu"><a href="../reference/rand_multiopt.html">rand_multiopt</a></span><span class="op">(</span>n_runs <span class="op">=</span> <span class="fl">5</span>, multiopt_args <span class="op">=</span> <span class="va">sa_args</span>, parallel <span class="op">=</span> <span class="cn">T</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Starting simulation at 2026-12-09 19:40:24.6215</span></span>
-<span><span class="co">#&gt; Work completed in 0.49 minutes</span></span>
+<span><span class="fu">future</span><span class="fu">::</span><span class="fu"><a href="https://future.futureverse.org/reference/plan.html" class="external-link">plan</a></span><span class="op">(</span><span class="va">multisession</span>, workers <span class="op">=</span> <span class="fl">2</span><span class="op">)</span> <span class="co"># multisession indicates this is run on current machine</span></span>
 <span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/str.html" class="external-link">str</a></span><span class="op">(</span><span class="va">multi_out</span><span class="op">)</span></span>
-<span><span class="co">#&gt; List of 3</span></span>
-<span><span class="co">#&gt;  $ measure_summaries: num [1:5, 1:3] 0.672 0.634 0.654 0.655 0.663 ...</span></span>
-<span><span class="co">#&gt;   ..- attr(*, "dimnames")=List of 2</span></span>
-<span><span class="co">#&gt;   .. ..$ : NULL</span></span>
-<span><span class="co">#&gt;   .. ..$ : chr [1:3] "x" "y" "z"</span></span>
-<span><span class="co">#&gt;  $ individs_selected: num [1:5, 1:100] 1 1 1 1 1 0 1 1 0 0 ...</span></span>
-<span><span class="co">#&gt;  $ archive          :List of 2</span></span>
-<span><span class="co">#&gt;   ..$ archive_summary: num [1:2, 1:3] 0.683 0.675 0.664 0.667 -0.622 ...</span></span>
-<span><span class="co">#&gt;   .. ..- attr(*, "dimnames")=List of 2</span></span>
-<span><span class="co">#&gt;   .. .. ..$ : NULL</span></span>
-<span><span class="co">#&gt;   .. .. ..$ : chr [1:3] "x" "y" "z"</span></span>
-<span><span class="co">#&gt;   ..$ archive_weights: num [1:2, 1:100] 1 1 0 0 0 0 0 0 0 0 ...</span></span></code></pre></div>
+<span><span class="va">multi_out</span> <span class="op">=</span> <span class="fu"><a href="../reference/rand_multiopt.html">rand_multiopt</a></span><span class="op">(</span>n_runs <span class="op">=</span> <span class="fl">2</span>, </span>
+<span>                          multiopt_args <span class="op">=</span> <span class="va">sa_args</span>, </span>
+<span>                          parallel <span class="op">=</span> <span class="cn">TRUE</span> <span class="co"># this time we will set this to TRUE</span></span>
+<span>                          <span class="op">)</span></span></code></pre></div>
 <p>And let’s look at the results for the first two objectives
 (traits):</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">multi_out</span><span class="op">$</span><span class="va">measure_summaries</span><span class="op">)</span></span></code></pre></div>
-<p><img src="overview_files/figure-html/unnamed-chunk-13-1.png" class="r-plt" alt="" width="700"></p>
-<p>As you can see, results are similar for each iteration but not quite
-the same.</p>
+<p><img src="overview_files/figure-html/unnamed-chunk-14-1.png" class="r-plt" alt="" width="700"></p>
+<p>As you can see, results are generally similar for each iteration but
+not quite the same.</p>
 </div>
 <div class="section level4">
 <h4 id="exploring-the-pareto-front-further">Exploring the Pareto Front further<a class="anchor" aria-label="anchor" href="#exploring-the-pareto-front-further"></a>
@@ -348,45 +369,51 @@ without sacrificing performance in at least one other objective.</p>
 <p>In short, the Pareto Front shows us what the best-case solutions are
 when there are trade-offs. The collection of these non-dominated
 solutions are the Pareto Front, or the “archive.” An archive can be
-generated by both <code>multiopt_sa</code> and
-<code>rand_multiopt</code> with the setting <code>nda</code>. all the
-archive values generated by each run in <code>rand_multiopt</code> are
-combined into a single archive, which is helpful to give a more complete
-idea of what the tradeoffs are. If you wish to try and get more values
-for your archive you can use <code>expplor_pareto</code>, which uses the
-already generated Pareto Front as a starting point to keep looking for
-non-dominated solutions.</p>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+generated by both <code><a href="../reference/multiopt_sa.html">multiopt_sa()</a></code> and
+<code><a href="../reference/rand_multiopt.html">rand_multiopt()</a></code> with the setting <code>nda = TRUE</code>.
+All the archive values generated by each run in
+<code><a href="../reference/rand_multiopt.html">rand_multiopt()</a></code> are combined into a single archive, which
+is helpful to give a more complete idea of what the tradeoffs are. If
+you wish to try and get more values for your archive you can use
+<code>expplor_pareto()</code>, which uses the already generated Pareto
+Front as a starting point to keep looking for non-dominated
+solutions.</p>
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span></span>
 <span><span class="va">pareto_out</span> <span class="op">=</span> <span class="fu"><a href="../reference/explore_pareto.html">explore_pareto</a></span><span class="op">(</span></span>
 <span>  <span class="va">multi_out</span><span class="op">$</span><span class="va">archive</span>,</span>
 <span>  trait_list <span class="op">=</span> <span class="va">trait_list_scaled</span>,</span>
 <span>  measure_list <span class="op">=</span> <span class="va">measure_list</span>,</span>
 <span>  measure_args_list <span class="op">=</span> <span class="va">args_list</span>,</span>
-<span>  n_t <span class="op">=</span> <span class="fl">50</span>,</span>
+<span>  n_t <span class="op">=</span> <span class="va">n_t</span>,</span>
 <span>  weights_max <span class="op">=</span> <span class="va">weights_max</span>,</span>
-<span>  max_t <span class="op">=</span> <span class="fl">2</span>,</span>
-<span>  nd_samples <span class="op">=</span> <span class="fl">200</span>,</span>
+<span>  max_t <span class="op">=</span> <span class="fl">2</span>, <span class="co"># we can increase the temperature to encourage exploration</span></span>
+<span>  nd_samples <span class="op">=</span> <span class="fl">20</span>,</span>
 <span>  verbose <span class="op">=</span> <span class="cn">F</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">pareto_out</span><span class="op">$</span><span class="va">archive_summary</span><span class="op">)</span></span></code></pre></div>
-<p><img src="overview_files/figure-html/unnamed-chunk-14-1.png" class="r-plt" alt="" width="700"></p>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">pareto_out</span><span class="op">$</span><span class="va">archive_summary</span><span class="op">[</span>,<span class="fl">1</span><span class="op">]</span>, <span class="va">pareto_out</span><span class="op">$</span><span class="va">archive_summary</span><span class="op">[</span>,<span class="fl">2</span><span class="op">]</span><span class="op">)</span> <span class="co"># x vs y </span></span></code></pre></div>
+<p><img src="overview_files/figure-html/unnamed-chunk-15-1.png" class="r-plt" alt="" width="700"></p>
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">pareto_out</span><span class="op">$</span><span class="va">archive_summary</span><span class="op">[</span>,<span class="fl">1</span><span class="op">]</span>, <span class="va">pareto_out</span><span class="op">$</span><span class="va">archive_summary</span><span class="op">[</span>,<span class="fl">3</span><span class="op">]</span><span class="op">)</span> <span class="co"># x vs z</span></span></code></pre></div>
+<p><img src="overview_files/figure-html/unnamed-chunk-15-2.png" class="r-plt" alt="" width="700"></p>
 <div class="section level5">
 <h5 id="comparing-multi-objective-to-single-objective">comparing multi-objective to single objective<a class="anchor" aria-label="anchor" href="#comparing-multi-objective-to-single-objective"></a>
 </h5>
 <p>In addition to the Pareto Front, it can be helpful to look at the
 trade offs when looking at a single objective vs multi-objective goals.
-If there is a small tradeoff between two objectives, you don’t really
+If there is a small trade off between two objectives, you don’t really
 need to even measure both of them.</p>
-<p><code>singleopt_context</code> runs single-objective simulated
+<p><code><a href="../reference/singleopt_context.html">singleopt_context()</a></code> runs single-objective simulated
 annealing for each of the provided traits and calculates the resulting
 measures for each of the other traits. This analysis, in combination
 with the Pareto Front gives a fairly complete view of the trade-offs
 between objectives.</p>
 <p>Here is a full analysis in one swoop:</p>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">500</span> <span class="co"># how many individuals to generate trait data for</span></span>
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span></span>
+<span><span class="co"># generate data</span></span>
+<span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">500</span> <span class="co"># how many individuals to generate trait data for</span></span>
 <span></span>
 <span><span class="co"># strongly + correlated</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">12345</span><span class="op">)</span></span>
@@ -396,14 +423,13 @@ between objectives.</p>
 <span></span>
 <span><span class="va">dat_strong_p</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">x</span>, y <span class="op">=</span> <span class="va">y</span>, z <span class="op">=</span> <span class="va">z</span><span class="op">)</span></span>
 <span></span>
+<span></span>
+<span><span class="co"># format data</span></span>
 <span><span class="va">trait_list</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>  x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">as.matrix</a></span><span class="op">(</span><span class="va">dat_strong_p</span><span class="op">$</span><span class="va">x</span><span class="op">)</span>,</span>
 <span>  y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">as.matrix</a></span><span class="op">(</span><span class="va">dat_strong_p</span><span class="op">$</span><span class="va">y</span><span class="op">)</span>,</span>
 <span>  z <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">as.matrix</a></span><span class="op">(</span><span class="va">dat_strong_p</span><span class="op">$</span><span class="va">z</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
-<span></span>
-<span></span>
-<span><span class="va">trait_list_scaled</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/scale_traits.html">scale_traits</a></span><span class="op">(</span><span class="va">trait_list</span><span class="op">)</span> <span class="co"># scale trait data</span></span>
 <span></span>
 <span><span class="va">measure_list</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>  x <span class="op">=</span> <span class="va">weighted_mean_of_vector</span>,</span>
@@ -417,8 +443,8 @@ between objectives.</p>
 <span>  z <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">n_t</span> <span class="op">=</span> <span class="fl">50</span></span>
-<span><span class="va">weights_max</span> <span class="op">=</span> <span class="fl">1</span></span>
+<span><span class="va">n_t</span> <span class="op">=</span> <span class="fl">50</span> <span class="co"># how many individuals for our final collection</span></span>
+<span><span class="va">weights_max</span> <span class="op">=</span> <span class="fl">1</span> <span class="co"># maximum times an individual can be selected for a collection</span></span>
 <span></span>
 <span><span class="va">sa_args</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>  trait_list <span class="op">=</span> <span class="va">trait_list_scaled</span>,</span>
@@ -427,20 +453,27 @@ between objectives.</p>
 <span>  n_t <span class="op">=</span> <span class="fl">50</span>, weights_max <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  max_t <span class="op">=</span> <span class="fl">2</span>,</span>
 <span>  max_steps <span class="op">=</span> <span class="fl">5000</span>, <span class="co"># this is quite short, but will give a general idea</span></span>
-<span>  nda <span class="op">=</span> <span class="cn">T</span>,</span>
+<span>  nda <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  nd_samples <span class="op">=</span> <span class="fl">200</span>,</span>
-<span>  verbose <span class="op">=</span> <span class="cn">F</span></span>
+<span>  verbose <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  p_depends_delta <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">multi_out</span> <span class="op">=</span> <span class="fu"><a href="../reference/rand_multiopt.html">rand_multiopt</a></span><span class="op">(</span>n_runs <span class="op">=</span> <span class="fl">10</span>, multiopt_args <span class="op">=</span> <span class="va">sa_args</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Starting simulation at 2026-12-09 19:40:56.019354</span></span>
-<span><span class="co">#&gt; Work completed in 0.16 minutes</span></span>
+<span><span class="co"># run multiple rounds of simulated annealing for multiple objectives</span></span>
+<span><span class="va">multi_out</span> <span class="op">=</span> <span class="fu"><a href="../reference/rand_multiopt.html">rand_multiopt</a></span><span class="op">(</span>n_runs <span class="op">=</span> <span class="fl">10</span>, </span>
+<span>                          multiopt_args <span class="op">=</span> <span class="va">sa_args</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Starting simulation at 2026-12-11 14:38:05.955251</span></span>
+<span><span class="co">#&gt; Work completed in 0.17 minutes</span></span>
 <span></span>
-<span><span class="co"># run multiple rounds of SA</span></span>
+<span><span class="co"># unscale output</span></span>
 <span><span class="va">multi_out_unscaled</span> <span class="op">=</span> <span class="fu"><a href="../reference/unscale_rand_multiopt.html">unscale_rand_multiopt</a></span><span class="op">(</span><span class="va">trait_list</span>, <span class="va">multi_out</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># explore pareto more</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">multi_out</span><span class="op">$</span><span class="va">archive</span><span class="op">$</span><span class="va">archive_summary</span><span class="op">)</span> <span class="co"># we already have a few observations in the archive but we'll add some more for good measure</span></span>
+<span><span class="co">#&gt; [1] 55</span></span>
+<span></span>
 <span><span class="va">pareto_out</span> <span class="op">=</span> <span class="fu"><a href="../reference/explore_pareto.html">explore_pareto</a></span><span class="op">(</span></span>
 <span>  <span class="va">multi_out</span><span class="op">$</span><span class="va">archive</span>,</span>
 <span>  trait_list <span class="op">=</span> <span class="va">trait_list_scaled</span>,</span>
@@ -450,8 +483,8 @@ between objectives.</p>
 <span>  weights_max <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  max_t <span class="op">=</span> <span class="fl">2</span>,</span>
 <span>  max_steps <span class="op">=</span> <span class="fl">5000</span>,</span>
-<span>  nd_samples <span class="op">=</span> <span class="fl">500</span>,</span>
-<span>  verbose <span class="op">=</span> <span class="cn">F</span></span>
+<span>  nd_samples <span class="op">=</span> <span class="fl">60</span>, <span class="co"># cut off the archive search if we get 60 observations</span></span>
+<span>  verbose <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">pareto_unscaled</span> <span class="op">=</span> <span class="fu"><a href="../reference/unscale_archive.html">unscale_archive</a></span><span class="op">(</span><span class="va">trait_list</span>, <span class="va">pareto_out</span><span class="op">)</span></span>
@@ -468,9 +501,16 @@ between objectives.</p>
 <span>  <span class="op">)</span></span>
 <span></span>
 <span><span class="va">single_out_unscaled</span> <span class="op">=</span> <span class="fu"><a href="../reference/unscale_singleopt.html">unscale_singleopt</a></span><span class="op">(</span><span class="va">trait_list</span>, <span class="va">single_out</span><span class="op">)</span></span></code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="section level2">
+<h2 id="visulize-outputs">Visulize outputs<a class="anchor" aria-label="anchor" href="#visulize-outputs"></a>
+</h2>
 <p>MultiOpt has a couple helper functions to make some quick summary
 plots. Here we can look at the Pareto Front using plot_pareto().</p>
-<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># plot</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -486,35 +526,40 @@ plots. Here we can look at the Pareto Front using plot_pareto().</p>
 <span><span class="fu"><a href="../reference/plot_pareto.html">plot_pareto</a></span><span class="op">(</span></span>
 <span>  archive_list <span class="op">=</span> <span class="va">pareto_unscaled</span>,</span>
 <span>  multi_list <span class="op">=</span> <span class="va">multi_out_unscaled</span>, <span class="co"># optional</span></span>
-<span>  single_list <span class="op">=</span> <span class="va">single_out_unscaled</span> <span class="co"># optional</span></span>
+<span>  single_list <span class="op">=</span> <span class="va">single_out_unscaled</span>, <span class="co"># optional</span></span>
+<span>  measure_type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>    x <span class="op">=</span> <span class="st">"maximize"</span>,</span>
+<span>    y <span class="op">=</span> <span class="st">"minimize"</span>,</span>
+<span>    z <span class="op">=</span> <span class="st">"maximize"</span></span>
+<span>  <span class="op">)</span> <span class="co"># optional; we can even add some nice little arrows to help us keep track of what direction our selection objective is.</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<p><img src="overview_files/figure-html/unnamed-chunk-16-1.png" class="r-plt" alt="" width="960"></p>
+<p><img src="overview_files/figure-html/unnamed-chunk-17-1.png" class="r-plt" alt="" width="960"></p>
 <p>We can also plot which individuals were selected in each
 iteration.</p>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_selection.html">plot_selection</a></span><span class="op">(</span><span class="va">multi_out_unscaled</span><span class="op">$</span><span class="va">individs_selected</span>, trait_list <span class="op">=</span> <span class="va">trait_list</span><span class="op">)</span></span></code></pre></div>
-<p><img src="overview_files/figure-html/unnamed-chunk-17-1.png" class="r-plt" alt="" width="960"></p>
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<p><img src="overview_files/figure-html/unnamed-chunk-18-1.png" class="r-plt" alt="" width="960"></p>
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span></span>
 <span><span class="co"># and for the single objective optimization results, we can look at who was </span></span>
 <span><span class="co"># selected in the context of the other traits</span></span>
 <span><span class="fu"><a href="../reference/plot_selection_single.html">plot_selection_single</a></span><span class="op">(</span><span class="va">single_out_unscaled</span><span class="op">$</span><span class="va">individs_selected</span>, trait_list <span class="op">=</span> <span class="va">trait_list</span><span class="op">)</span></span>
 <span><span class="co">#&gt; $x</span></span></code></pre></div>
-<p><img src="overview_files/figure-html/unnamed-chunk-17-2.png" class="r-plt" alt="" width="960"></p>
+<p><img src="overview_files/figure-html/unnamed-chunk-18-2.png" class="r-plt" alt="" width="960"></p>
 <pre><code><span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $y</span></span></code></pre>
-<p><img src="overview_files/figure-html/unnamed-chunk-17-3.png" class="r-plt" alt="" width="960"></p>
+<p><img src="overview_files/figure-html/unnamed-chunk-18-3.png" class="r-plt" alt="" width="960"></p>
 <pre><code><span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $z</span></span></code></pre>
-<p><img src="overview_files/figure-html/unnamed-chunk-17-4.png" class="r-plt" alt="" width="960"></p>
+<p><img src="overview_files/figure-html/unnamed-chunk-18-4.png" class="r-plt" alt="" width="960"></p>
 <p>And there is even a function to help make pretty chain plots all in
 one go.</p>
-<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_chain.html">plot_chain</a></span><span class="op">(</span><span class="va">out_unscaled</span><span class="op">$</span><span class="va">chain</span><span class="op">)</span></span></code></pre></div>
-<p><img src="overview_files/figure-html/unnamed-chunk-18-1.png" class="r-plt" alt="" width="960"></p>
+<p><img src="overview_files/figure-html/unnamed-chunk-19-1.png" class="r-plt" alt="" width="960"></p>
 <p>We can also take a look at a 3d plot of pareto front using
 Plotly.</p>
-<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://plotly-r.com" class="external-link">plotly</a></span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Attaching package: 'plotly'</span></span>
@@ -536,10 +581,7 @@ Plotly.</p>
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/plotly/man/add_trace.html" class="external-link">add_markers</a></span><span class="op">(</span>data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="va">multi_out_unscaled</span><span class="op">$</span><span class="va">measure_summaries</span><span class="op">)</span>, color <span class="op">=</span> <span class="st">"multi"</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/plotly/man/add_trace.html" class="external-link">add_markers</a></span><span class="op">(</span>data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="va">pareto_unscaled</span><span class="op">$</span><span class="va">archive_summary</span><span class="op">)</span>, color <span class="op">=</span> <span class="st">"Pareto"</span><span class="op">)</span></span></code></pre></div>
 <div class="plotly html-widget html-fill-item" id="htmlwidget-ac96cb3ee4656e2e9ec3" style="width:700px;height:432.632880098888px;"></div>
-<script type="application/json" data-for="htmlwidget-ac96cb3ee4656e2e9ec3">{"x":{"visdat":{"207945658e3f":["function () ","plotlyVisDat"],"20794e50e36c":["function () ","data"],"207922731023":["function () ","data"],"20797c9ebf9a":["function () ","data"]},"cur_data":"20797c9ebf9a","attrs":{"20794e50e36c":{"x":{},"y":{},"z":{},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter3d","mode":"markers","color":{},"inherit":true},"207922731023":{"x":{},"y":{},"z":{},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter3d","mode":"markers","color":"multi","inherit":true},"20797c9ebf9a":{"x":{},"y":{},"z":{},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter3d","mode":"markers","color":"Pareto","inherit":true}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"scene":{"xaxis":{"title":"x"},"yaxis":{"title":"y"},"zaxis":{"title":"z"}},"hovermode":"closest","showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":[123.62276151888167,123.5607680468826,123.64425346127192,123.61070860184213,123.59686973238968,123.59607178211773,123.64184386357665,123.61948828336511,123.60199427963384,123.58707938920506],"y":[494.87427969689179,494.55973898975998,495.33161115482545,495.15904395357245,494.78890028378754,494.78512252388487,494.01624477975315,494.55229348102841,494.45370530739655,495.34067857852989],"z":[990.18380913273666,989.11201093074226,991.12818009522732,991.0922813858698,990.07635661896722,989.92655744296667,989.03905375462273,989.4671315311831,989.48966443403913,990.99067099816284],"type":"scatter3d","mode":"markers","name":"x","marker":{"color":"rgba(141,160,203,1)","line":{"color":"rgba(141,160,203,1)"}},"textfont":{"color":"rgba(141,160,203,1)"},"error_y":{"color":"rgba(141,160,203,1)"},"error_x":{"color":"rgba(141,160,203,1)"},"line":{"color":"rgba(141,160,203,1)"},"frame":null},{"x":[117.17801363165965,117.1264419214815,117.14524891414172,117.24658767527575,117.31293586307736,117.21525269702126,117.23995375013432,117.21081573665292,117.18673980393906,117.25781365476978],"y":[464.64904605084496,464.65867992588124,464.75963230157566,464.57631139348484,464.80456781301848,464.61240986092565,464.62658222184751,464.5847153025673,464.65339852991229,464.70281838923552],"z":[928.19633319188972,927.86472782833346,928.01261539282154,927.87858583512661,928.465784605615,928.17235670573632,927.99309149570513,928.22081936119253,928.00301159082107,928.27547100804509],"type":"scatter3d","mode":"markers","name":"y","marker":{"color":"rgba(231,138,195,1)","line":{"color":"rgba(231,138,195,1)"}},"textfont":{"color":"rgba(231,138,195,1)"},"error_y":{"color":"rgba(231,138,195,1)"},"error_x":{"color":"rgba(231,138,195,1)"},"line":{"color":"rgba(231,138,195,1)"},"frame":null},{"x":[123.01237228838085,123.01562206158222,123.19740540167714,123.08593255313068,123.16694524607175,123.00159877125223,123.06783594977615,123.08524215993512,122.96531519861952,123.03991088061952],"y":[496.55460805201028,496.70530473845258,496.22553445824303,496.31494152927769,496.49723512696056,496.42893437037372,496.72627168688211,496.44270561885577,496.38913158214746,496.58241060341737],"z":[995.34035161924089,995.41203292473188,994.90341205551317,994.80375112735646,995.35853584188555,994.81490212435881,995.11236758917369,994.91545407030651,994.68609722910605,995.22652841043964],"type":"scatter3d","mode":"markers","name":"z","marker":{"color":"rgba(166,216,84,1)","line":{"color":"rgba(166,216,84,1)"}},"textfont":{"color":"rgba(166,216,84,1)"},"error_y":{"color":"rgba(166,216,84,1)"},"error_x":{"color":"rgba(166,216,84,1)"},"line":{"color":"rgba(166,216,84,1)"},"frame":null},{"x":[120.29910243462727,120.13994396008646,120.67846977562769,120.81711365341863,120.93967218284683,120.65745662653499,120.67798255160564,120.75722971813266,121.09546848677098,120.97988423093594],"y":[480.01675783598199,481.34889441573739,483.30150409326922,484.87143148446654,484.56764332256705,481.96938947164949,484.30861865328296,484.66121850914283,484.35203521178533,482.96171521168247],"z":[960.01206001880473,963.57150005390611,967.03968487336635,969.4300050327322,969.3547138843212,964.33238413020774,968.97754751835987,969.55663267087562,969.71872402293695,965.86343132842273],"type":"scatter3d","mode":"markers","name":"multi","marker":{"color":"rgba(102,194,165,1)","line":{"color":"rgba(102,194,165,1)"}},"textfont":{"color":"rgba(102,194,165,1)"},"error_y":{"color":"rgba(102,194,165,1)"},"error_x":{"color":"rgba(102,194,165,1)"},"line":{"color":"rgba(102,194,165,1)"},"frame":null},{"x":[121.37074957333968,121.58790294918445,121.61000592340052,121.53144499422359,121.55366511412215,121.60670023110045,121.61114521222075,121.40315237410428,121.45596863161626,121.36387970475077,121.49879736216106,121.73962955821824,121.73933992225957,121.6802389873354,121.36977104072001,121.94772185294896,121.98539682930507,122.25761119727484,122.12815030536552,122.21368756284554,122.23988820584491,122.11980851293929,122.13230454475871,122.28043105686361,122.2319611473248,122.10728864404102,122.15788266008363,122.14470935659473,122.20531216870863,122.28502058484214,122.28045331542192,122.28838792138328,122.30222075070179,122.39942958476175,122.32204203811051,122.37154591532955,122.31993808432495,122.31386334262891,122.29259021243924,122.333542173708,122.35787041119453,121.0406818988684,121.71454834081425,121.83440141558803,121.89690012883021,121.80760799649426,121.75359879610107,121.75505177255228,121.87305468696314,121.77502088001253,121.89009688204565,121.94464971363124,121.88539430080775,121.81266071849913,121.81824494732358,121.81696992109886,121.68289488424502,121.7786909036339,120.36696132239724,120.80667863838619,120.84636644043898,120.78641309707443,120.87199089847392,120.92203739741213,120.92413457063198,120.97787996144859,120.84029181016902,120.93032052718306,120.98348099933372,120.86136983689464,120.45626941184241,120.65613948025153,120.34324828698045,121.38593418578603,120.74303674349058,120.62248207115724,120.70601107419805,120.30666958455529,120.19019635119933,120.19625159706078,120.11702985981341,120.0928689035221,120.15822589669303,120.23400550778898,120.20310370099591,120.27069962270812,120.18553716331039,120.27508149950111,120.35851278814683,121.17132241435694,121.19827532444883,121.19090267657397,121.18941144743967,121.18918219611939,121.17020439418893,121.15881853202309,121.01525778983979,121.13505852379291,120.99875004003582,121.12648693541081,121.19493343381382,121.26379012862279,121.18501941565923,121.14197663307591,121.13577576196379,121.25491332517538,121.29782830152683,121.20400941389039,121.95480858256738],"y":[483.32678724855521,484.02680726287076,484.26177686179597,483.85796827044737,483.90864395520913,484.09003279647413,484.29356535648134,483.49546068151477,483.573751006218,483.09908344238494,483.71594649640855,484.84756314361681,484.71147030291957,484.38610072587664,483.27914864356461,486.50929538125047,486.59306139221951,487.3298830610442,486.69916825038342,486.97978216522301,487.2870138860435,486.67908346326476,486.75616662135189,487.41689885070087,487.08787758394584,486.62199575182808,486.84598882984028,486.79813539586024,486.85846382089358,487.75315154437288,487.59639080125726,487.75762792000728,487.8378881897878,488.37221305433565,487.99677283894567,488.16921328282137,487.97809967959211,487.89913366486439,487.8026161897107,488.06789620745894,488.10208229535448,481.71874225476665,484.53051140910259,485.3197817050974,485.84012689035774,485.13506071960757,484.8542623120278,484.96170241154255,485.46169445160149,485.09938073400724,485.80958809853701,486.04060017101568,485.64532815394733,485.19324672377638,485.2719857437263,485.22269864984582,484.51210570365782,485.10092930229325,479.03190956309078,480.27549517503616,480.4357078611373,480.13692181484657,480.53696613449807,480.54048255041806,480.88168949399255,481.02770576362815,480.2924681734371,480.93473841899663,481.26002206775678,480.49859371584836,479.1589653527584,479.71198786933553,478.8411112752824,483.39850981874048,480.03840150613257,479.30536579580308,479.78788108675718,478.82166762400129,478.20126312933826,478.24783330803587,477.72206007414559,477.43912268635512,477.92963169849247,478.46466827258615,478.4113403050535,478.70021152735455,478.14012748793351,478.80763211380224,478.97512170968537,482.31080971750316,482.60086901691511,482.45873384343071,482.4334087159483,482.41910573551968,482.27764155471334,482.26763271710627,481.68596580194406,481.91081805067847,481.52819327953932,481.83011342745374,482.55121884203913,482.86259089761592,482.37901089624518,482.20538289909018,481.98127707415182,482.73068362348818,483.08932532407295,482.67596922527804,486.57039542673624],"z":[968.70735852512496,970.13566287214462,970.67321719150607,969.85481380107558,970.19815342874506,970.43616150505954,970.85144976965728,969.26611176355766,967.95321974616991,967.1477872704121,968.87509872383237,971.72359844428388,971.18547075143533,970.59342551166401,967.53155982743488,974.72953894853208,975.32717731944786,977.12062756024102,976.02524498717094,976.28609968357659,977.16321986284345,975.31495124014509,975.76945516399803,977.0762487011458,976.43002816809985,975.4097177434777,976.02457801980358,975.90853562114739,975.84350231618339,977.86823551022167,977.53781803562322,977.52629663211758,978.32301659666621,978.71490706553789,977.80283995976845,978.41818060841865,977.97504287539891,977.67431173733019,977.56355978649697,978.01112891640071,978.03433645782911,963.61891463723191,970.71679923108672,972.11316732444243,973.13808515353435,971.89793530057239,971.37018351230392,971.41802669476783,972.39129071953664,971.7828149467781,973.15997035813643,973.44122222073781,972.76258175958606,972.01896161127388,972.0502652691024,971.88078904566112,970.71336983063611,971.32534624062168,956.80669571776355,959.42469373561005,959.8594220222235,959.11066256724337,959.99768898623017,959.942483877379,960.50847000714668,960.94860433242206,959.07714521765854,960.51444414048967,961.26024703907319,959.86637068245761,957.64914733782189,958.06796099614849,956.53611933333684,968.48271925427866,958.18079888538171,956.80733772276346,957.63211125352655,957.69395870275901,956.28374948664339,956.30991578840508,955.1088968890225,954.42541068997616,955.41865310806918,956.27176120368676,956.1798890037727,956.59284515672528,955.55690140416618,956.88754031750113,957.19787291222087,966.17274739336892,965.69165946621115,965.46476283097968,965.65841873459806,965.75930740079389,965.43154383420654,965.53021656877343,964.04201159469858,964.70151182097675,963.84397695021698,964.49937927535836,966.1719755177096,966.97189472708919,965.63722691078829,965.25448629665266,964.71716814154104,966.39793492172532,967.2287447003489,966.63875032258909,973.65585965059768],"type":"scatter3d","mode":"markers","name":"Pareto","marker":{"color":"rgba(252,141,98,1)","line":{"color":"rgba(252,141,98,1)"}},"textfont":{"color":"rgba(252,141,98,1)"},"error_y":{"color":"rgba(252,141,98,1)"},"error_x":{"color":"rgba(252,141,98,1)"},"line":{"color":"rgba(252,141,98,1)"},"frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
-</div>
-</div>
-</div>
+<script type="application/json" data-for="htmlwidget-ac96cb3ee4656e2e9ec3">{"x":{"visdat":{"20475a0ee867":["function () ","plotlyVisDat"],"2047760a7579":["function () ","data"],"204741ad6a3f":["function () ","data"],"2047367ae2cc":["function () ","data"]},"cur_data":"2047367ae2cc","attrs":{"2047760a7579":{"x":{},"y":{},"z":{},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter3d","mode":"markers","color":{},"inherit":true},"204741ad6a3f":{"x":{},"y":{},"z":{},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter3d","mode":"markers","color":"multi","inherit":true},"2047367ae2cc":{"x":{},"y":{},"z":{},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter3d","mode":"markers","color":"Pareto","inherit":true}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"scene":{"xaxis":{"title":"x"},"yaxis":{"title":"y"},"zaxis":{"title":"z"}},"hovermode":"closest","showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":[122.58661082944369,122.5811433888526,122.57820410722928,122.58726647230374,122.58661082944369,122.58726647230374,122.57998612143649,122.57258913438976,122.57422415806673,122.57431222470333],"y":[498.6814523102712,498.5323801092805,498.47553920338123,498.5301611388237,498.6814523102712,498.5301611388237,498.67260403728852,498.38014999164363,498.97142462555826,498.30448225482257],"z":[983.20301439026264,982.84844336971594,982.72768479761669,982.96137024333939,983.20301439026264,982.96137024333939,983.09248045541347,982.0857043014197,983.76993309533373,982.56541154815193],"type":"scatter3d","mode":"markers","name":"x","marker":{"color":"rgba(141,160,203,1)","line":{"color":"rgba(141,160,203,1)"}},"textfont":{"color":"rgba(141,160,203,1)"},"error_y":{"color":"rgba(141,160,203,1)"},"error_x":{"color":"rgba(141,160,203,1)"},"line":{"color":"rgba(141,160,203,1)"},"frame":null},{"x":[118.74969016473577,118.76764145381725,118.74973516031481,118.7675964582382,118.72376429251418,118.76044786208243,118.74969016473577,118.76044786208243,118.75688375647059,118.74969016473577],"y":[478.39553799093522,478.41601064351073,478.39630456596836,478.41524406847759,478.41585750766609,478.41115489512219,478.39553799093522,478.41115489512219,478.40039373932376,478.39553799093522],"z":[942.97850221510032,942.86558818298988,942.84758828168231,942.99650211640801,943.12567901800048,942.96256165514262,942.97850221510032,942.96256165514262,942.88152874294769,942.97850221510032],"type":"scatter3d","mode":"markers","name":"y","marker":{"color":"rgba(231,138,195,1)","line":{"color":"rgba(231,138,195,1)"}},"textfont":{"color":"rgba(231,138,195,1)"},"error_y":{"color":"rgba(231,138,195,1)"},"error_x":{"color":"rgba(231,138,195,1)"},"line":{"color":"rgba(231,138,195,1)"},"frame":null},{"x":[122.41596317971339,122.39916367576508,122.39916367576508,122.40395945963317,122.35203570867482,122.36462217098166,122.37533487274928,122.42965643157434,122.37533487274928,122.37533487274928],"y":[499.50616375566312,499.47899735443508,499.47899735443508,499.5014125527556,499.43284185282704,499.52463218702957,499.5394825161834,499.59049376618003,499.5394825161834,499.5394825161834],"z":[985.54674117249067,985.64451611993229,985.64451611993229,985.63082477327225,985.56065142639909,985.56047784947305,985.67545122293336,985.66234244431382,985.67545122293336,985.67545122293336],"type":"scatter3d","mode":"markers","name":"z","marker":{"color":"rgba(166,216,84,1)","line":{"color":"rgba(166,216,84,1)"}},"textfont":{"color":"rgba(166,216,84,1)"},"error_y":{"color":"rgba(166,216,84,1)"},"error_x":{"color":"rgba(166,216,84,1)"},"line":{"color":"rgba(166,216,84,1)"},"frame":null},{"x":[120.41865141696417,120.31162276884734,120.45190354067499,120.4720404825393,120.75646922111628,120.51658126470163,120.44425369793846,120.81205568623339,120.06189078466177,120.18405233441692],"y":[487.44582011577097,487.55907244603878,488.56279854893296,488.19912152860337,488.44180152446643,488.3512480826501,488.32827768770369,490.14982423361596,486.21771437007749,485.81547638522949],"z":[961.75618301252018,962.47073615003649,964.57139374509154,963.03654232631345,962.10262557607712,962.1021756208745,963.66645931097923,966.48216716579122,958.87534259809649,957.49182538121204],"type":"scatter3d","mode":"markers","name":"multi","marker":{"color":"rgba(102,194,165,1)","line":{"color":"rgba(102,194,165,1)"}},"textfont":{"color":"rgba(102,194,165,1)"},"error_y":{"color":"rgba(102,194,165,1)"},"error_x":{"color":"rgba(102,194,165,1)"},"line":{"color":"rgba(102,194,165,1)"},"frame":null},{"x":[119.94638955214788,119.90635941072371,121.38052935209787,121.41399371002922,121.41883143102541,121.45753346153811,121.48688003767029,121.48843104818023,121.55909295114331,121.55010656227738,120.97434347509746,121.02993213984716,121.03328195641036,121.17945186180584,121.07957399270656,121.0880308483319,121.30183978523907,121.30359197712342,121.32870851241896,121.26033117527955,121.18550907085098,121.29208808642723,121.16630375601127,121.11442421666602,121.15239053945055,121.36277441051203,120.49257403327154,120.53132488463183,120.2944141708879,120.63755249779814,120.63173345694283,120.59347546372851,120.76801696647588,120.86648993791648,120.75674746504589,120.76575193688039,120.84895076650048,120.93739525873347,120.80805663621403,120.95876183094343,120.7954234012774,120.74309591546746,120.85633197564148,120.88700038411943,120.70494458437435,120.58083763653951,120.60589262134799,120.67282944352411,120.45383925376761,120.86131440841599,120.9987250909905,121.43872347530396,121.4702010751719,121.53158543658283,121.51181752889605,121.57283929406255,121.35470450987576,119.94638955214788,119.89697869987474,119.79875195628134,119.73713676213744,119.83841757684566,119.84621458781909,119.90635941072371,120.14115445794545,120.13309838323772],"y":[484.74447334372564,484.61151463270448,491.52709647566383,491.60209795832873,491.72892374665474,491.89764154608577,492.42197227030789,492.73045921697928,493.13107706608184,493.13011413470429,488.56969800557727,488.99930166804552,489.02279519817904,489.84113030385186,489.32028675840104,489.4306949704569,490.43655930928753,490.51310575683033,490.54084992383144,490.01583909255402,489.93503592777751,490.17860383780885,489.8188387726774,489.48292942442657,489.62676577632959,491.35801062067105,485.80599029995994,485.81379778965447,485.31714647626444,486.66135167895931,486.48822843176833,486.31307318225777,487.27195506876728,487.83741214455688,487.16205473283412,487.21306423296534,487.51684747665337,488.06673866157308,487.32235739696875,488.46602065287522,487.27807740381826,487.05155648242953,487.59114902743352,487.85281800580918,486.87632793180376,486.23552208060136,486.35402528738666,486.74824724519101,485.61644235898251,487.74143597148094,488.75515420136111,491.8875003191078,492.4212311001956,493.01604895216758,492.85019466391526,493.3078348000837,491.2984184299857,484.74447334372564,484.29949317475234,483.80065359219981,483.66917685601629,484.01684805681055,484.27760509549239,484.61151463270448,485.30675208495467,484.82150519560406],"z":[955.21265924906618,954.99821050820208,969.37824431602405,969.37481526503905,969.78288703598105,970.35016602762096,971.30795729820454,971.75866784991433,972.4959543027984,971.64216401263377,963.679590459103,964.58133008132984,964.62550506507205,966.21516760456348,965.35866354192797,964.83917828803703,966.36064152111089,966.43260707504157,966.53305110294491,965.59028620390256,965.43638902919088,966.23077329606315,965.79326162880966,965.12143391483517,965.50077161575541,968.4255294009846,958.31910112289302,958.22926409806041,957.41149870015897,959.52052565953284,959.60094255242416,959.33833006412397,961.16108101346822,962.43315027732581,961.19833423937462,961.24484985314598,961.67781168026738,962.70317090230856,961.21388135102859,963.34275390905441,960.98868492877193,960.2546944118269,961.21555210585848,961.84469477183211,960.17169079045902,958.78909306081016,959.12329006694461,959.88965509867137,957.83026479250589,961.81611764744616,963.47129200626387,969.72959623331269,970.41764763396031,971.43027846751568,971.24663343261523,971.83442504268771,969.1790761174517,955.21265924906618,954.40372905655431,953.19161021204491,953.06287341996949,953.75077619210879,953.59760347699034,954.99821050820208,956.28536152147842,955.45015987610782],"type":"scatter3d","mode":"markers","name":"Pareto","marker":{"color":"rgba(252,141,98,1)","line":{"color":"rgba(252,141,98,1)"}},"textfont":{"color":"rgba(252,141,98,1)"},"error_y":{"color":"rgba(252,141,98,1)"},"error_x":{"color":"rgba(252,141,98,1)"},"line":{"color":"rgba(252,141,98,1)"},"frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

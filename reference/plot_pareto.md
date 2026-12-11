@@ -38,7 +38,8 @@ plot_pareto(
 
   Optional list of direction of optimization. List elements should have
   the same names as traits in archive_list and values should be
-  `"minimize"`, `"maximize"`, or `"diversify"`.
+  `"minimize"`, `"maximize"`, or `"diversify"`. Arrows run along the
+  corresponding axis for a trait.
 
 ## Value
 
@@ -94,7 +95,7 @@ nda = TRUE
 
 # \donttest{
 test = rand_multiopt(n_runs = 3, multiopt_args = sa_args)
-#> Starting simulation at 2026-12-09 19:39:12.032206 
+#> Starting simulation at 2026-12-11 14:37:31.330307 
 #> Work completed in 0.13 minutes
 
 # plot the pareto front
